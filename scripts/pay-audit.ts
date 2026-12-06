@@ -35,9 +35,10 @@ async function main() {
     console.log('\nDry run only. Nothing was paid. Add --pay (and PAYER_PRIVATE_KEY) to buy the audit at the price shown above.');
     return;
   }
-  const key = process.env.PAYER_PRIVATE_KEY?.trim();
-  if (!key || !/^0x[0-9a-fA-F]{64}$/.test(key)) throw new Error('Set PAYER_PRIVATE_KEY (0x + 64 hex) in the environment.');
-  const account = privateKeyToAccount(key as `0x${string}`);
+  const raw = process.env.PAYER_PRIVATE_KEY?.trim() ?? '';
+  const key = raw.startsWith('0x') || raw.startsWith('0X') ? raw.slice(2) : raw; // wallets often export it without 0x
+  if (!/^[0-9a-fA-F]{64}$/.test(key)) throw new Error('Set PAYER_PRIVATE_KEY to the 64 hex characters of the key (with or without 0x).');
+  const account = privateKeyToAccount(`0x${key}` as `0x${string}`);
   console.log('Paying from', account.address);
   const pay = wrapFetchWithPaymentFromConfig(fetch, {
     schemes: [{ network: 'eip155:42220', client: new ExactEvmScheme(account) }],
