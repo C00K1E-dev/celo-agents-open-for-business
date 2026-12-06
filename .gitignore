@@ -4,3 +4,4 @@ node_modules
 dist
 .self/
 audit-result.json
+.altana/

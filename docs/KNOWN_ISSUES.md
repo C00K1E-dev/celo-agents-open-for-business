@@ -10,7 +10,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 | x402 seller | Done | Paid call, tx `0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0` |
 | Agent Vault checkouts | Partial | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): a real Shopify checkout stopped by a spend limit (`limit_reached`). No completed purchase, no Agent Vault sign-in, no x402 payment made through Agent Vault |
 | Self Agent ID | Not done, blocked | See below |
-| Altana Agent Wallets | Not entered, by choice | See below |
+| Altana Agent Wallets | Demonstrated on mainnet; tag and owner-wallet questions open | See below |
 | Stablecoin Corridors (Textile FX) | Not entered, by choice | See below |
 
 ## Self Agent ID: blocked by an error in the Self app
@@ -27,16 +27,23 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 - The card was a real card with a $1 per-transaction cap. The script stops before the security code and never clicks pay, so nothing was charged and no order exists.
 - The shop was allbirds.com. Playbook card selectors for that checkout matched several inputs, so the script fills the Shopify card iframes directly (`scripts/agent-vault-demo.mjs`).
 
-## Altana Agent Wallets: not entered, with an open question
+## Altana Agent Wallets: demonstrated on Celo mainnet, with caveats
 
-Status when this was written: not entered. Our audit agent only receives payments, so it has no spending to limit, and a session key, a spend cap or a revoke would be added only for the track.
+Built during the hackathon in `scripts/altana-celo.mjs`; raw results in `docs/ALTANA_EVIDENCE.json` (run 2026-12-06).
 
-The open problem, which also decides whether we would try it:
+- Altana wallet: `0xD10F14CCAD71fAE272743c83A93FB03C2116d345`, owned by a separate throwaway key (not the committed team wallet).
+- Session key: pays only `0x4E21F74143660ee576F4D2aC26BD30729a849f55`, cap 0.3 CELO per day, 1 hour expiry.
+- In-policy payment of 0.01 CELO: confirmed, tx `0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a`.
+- Payment to an address outside the allowlist: refused ("This session key is not allowed to make this call").
+- Revoke: confirmed, tx `0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd`.
+- Payment after the revoke: refused ("Key hash ... is unknown").
 
-- Altana sends transactions through its own intent relay, from the wallet contract. We cannot append our ERC-8021 attribution tag (`celo_7cc25e4858dc`) to calldata we do not build, so these transactions would probably not count toward the score.
-- The committed wallet (`0x4E21F74143660ee576F4D2aC26BD30729a849f55`) signs only from the owner's browser, while Altana's SDK and MCP server hold the owner key on the machine that runs them. An Altana owner would therefore be a separate wallet, and we do not know whether the rules accept that.
-- We asked the Celo team in the hackathon Telegram group whether relay transactions count and whether the owner wallet may be a separate one. No answer when this was written.
-- If they confirm both, the plan is a fresh owner wallet funded with a few dollars, a session key with a small spend cap, a one-contract allowlist and a short expiry, one spend inside the limits, one call outside them (expected to revert), and a revoke transaction. We have not built any of it.
+Caveats:
+
+- The ERC-8021 tag does not appear in the calldata of these transactions, even though the client was created with our code `celo_7cc25e4858dc` (the SDK's `appCode`). They may not count toward the score. We could not confirm either way.
+- The owner is a separate wallet because the committed wallet signs only from the owner's browser. We do not know whether the rules accept that.
+- Altana charges a KeyStore registration fee: about 11.2 CELO to register the admin key and about 11.2 CELO to register the session key. The wallet was funded with 26 CELO.
+- The audit agent itself only receives payments. This demo is a standalone agent wallet, not part of the audit flow.
 
 ## Stablecoin Corridors (Textile FX): not entered, by choice
 

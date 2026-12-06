@@ -9,11 +9,12 @@
     "register": "tsx scripts/register-agent.ts"
   },
   "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
     "@supabase/supabase-js": "^2.86.2",
     "@x402/core": "^2.29.0",
     "@x402/evm": "^2.29.0",
     "@x402/fetch": "^2.33.0",
-    "viem": "^2.7.9"
+    "viem": "^2.58.10"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

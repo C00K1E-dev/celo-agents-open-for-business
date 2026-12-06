@@ -1,0 +1,65 @@
+{
+  "chainId": 42220,
+  "wallet": "0xD10F14CCAD71fAE272743c83A93FB03C2116d345",
+  "appCode": "celo_7cc25e4858dc",
+  "allowed": "0x4E21F74143660ee576F4D2aC26BD30729a849f55",
+  "spendCapCELO": "0.3/day",
+  "steps": [
+    {
+      "name": "grantSession",
+      "ok": true,
+      "publicKey": "0x041528c5504fb12894e7e6235eb4e9a2b0ad0d95648d0a4da0d4edd841f9629eec20f3d86d579dc16607fe907744c0a317d6a1a4fd1a6bf04658348b1d2f66ad2d",
+      "expiry": 1796591723
+    },
+    {
+      "name": "in-policy payment (expected ok)",
+      "ok": true,
+      "result": {
+        "callsId": "0xb28734c3488217cfdff9868d0bb57cc9d7dfee0d266a101220ffd77a8535b9ca",
+        "status": "CONFIRMED",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "statusCode": 200,
+        "transactionHash": "0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a"
+      }
+    },
+    {
+      "name": "out-of-policy payment (expected refused)",
+      "ok": false,
+      "error": "This session key is not allowed to make this call. Grant a new session key that allows it, as permissions cannot be widened."
+    },
+    {
+      "name": "revokeSession",
+      "ok": true,
+      "result": {
+        "keyId": "0x900ab9ca4a27d4027dff1aa24e2450446175ebb146e0e3b5dcd8cfd43ff97864",
+        "status": "revoked",
+        "legs": [
+          {
+            "chainId": 42220,
+            "kind": "account",
+            "status": "CONFIRMED",
+            "transactionHash": "0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd",
+            "blockNumber": "84687399"
+          },
+          {
+            "chainId": 42220,
+            "kind": "registry",
+            "status": "CONFIRMED",
+            "via": "bundled",
+            "transactionHash": "0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd",
+            "blockNumber": "84687399"
+          }
+        ],
+        "cacheSync": {},
+        "transactionHash": "0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd",
+        "statusCode": 200,
+        "callsId": "0x9e8a0891191388046baaa29feb836a23ca8d0af88b8f2265adbbd6d871594456"
+      }
+    },
+    {
+      "name": "after revoke (expected refused)",
+      "ok": false,
+      "error": "Key hash 0x61b32d06c285f3ab697a7c996c347e3a8630c96648de7543a3a94e343f009f31 is unknown. Try again; the debug log has the whole failure."
+    }
+  ]
+}
