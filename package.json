@@ -12,6 +12,7 @@
     "@supabase/supabase-js": "^2.86.2",
     "@x402/core": "^2.29.0",
     "@x402/evm": "^2.29.0",
+    "@x402/fetch": "^2.33.0",
     "viem": "^2.7.9"
   },
   "devDependencies": {

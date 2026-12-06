@@ -57,4 +57,4 @@ AIDA, our AI medical receptionist, is used by medical offices in Oradea and Salo
 - Written on or after 2026-11-20 and contained here: the x402 seller wrapper, the ERC-8004 reader and index, the SQL migration, the ERC-8021 helper, the registration builder and script, and the small helpers under `api/_shared/`.
 
 ## Run
-`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Copy `.env.example` for configuration (names only, no values).
+`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Buy an audit over x402: `npx tsx scripts/pay-audit.ts` (dry run, shows the price) or `PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay` (pays ~$19 USDC on Celo, prints the payment tx). Copy `.env.example` for configuration (names only, no values).
