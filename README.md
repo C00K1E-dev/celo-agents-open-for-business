@@ -16,7 +16,7 @@ SmartSentinels is a family of AI agents with on-chain identity. On Celo each age
 | Altana track | Done on mainnet, with caveats | In-policy payment [`0x208ae957…c57a`](https://celoscan.io/tx/0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a), revoke [`0xcd084458…fb1cd`](https://celoscan.io/tx/0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd) |
 | Agent Vault track | Sign-in and spend-limit demos done | Run logs in `docs/evidence/` |
 | Self Agent ID track | Attempted, failed in the Self app | Session IDs in `docs/KNOWN_ISSUES.md` |
-| Stablecoin Corridors track | Not entered | Reason below |
+| Stablecoin Corridors track | Not entered | |
 
 Everything that failed or was not done is stated in the sections below. Nothing here claims evidence we do not have.
 
@@ -56,10 +56,6 @@ Run it yourself: `npm install` also installs the SDK, listed as an optional depe
 ## Self Agent ID (attempted, failed)
 
 The passport was verified in the Self app without trouble. Linking an agent to that ID fails: after scanning the registration QR from `@selfxyz/agent-sdk` 0.3.1 (`self-agent register`), the app shows "Proof Failed: Unable to prove your identity to Self Agent ID due to a technical issue." We tried it twice on Celo mainnet, on Android: in `linked` mode (session `e951e33d57feca81f4eed15cc17531a6`, about 17:48 UTC on 2026-12-06) and in `wallet-free` mode (about 17:54 UTC; the app hung on "Proof Requested" first, then failed). Both sessions stayed at `handoff_opened`, so nothing was registered on-chain and the audit endpoint has no `SelfAgentVerifier` check. We did not add a check we could not test. We reported it to the Celo team in the hackathon Telegram group.
-
-## Stablecoin Corridors (not entered)
-
-We chose not to enter. The track is about converting between USD₮ and local stablecoins on Textile FX. For our product that conversion is not needed: an agent that sells over x402 can be paid in the local stablecoin directly, because Celo's x402 facilitator settles wARS, wBRL, wMXN, wCOP, wPEN, wCLP and cNGN as well as USDC and USD₮. Adding Textile would only put a third party into the flow for the sake of the track.
 
 ## What works today
 

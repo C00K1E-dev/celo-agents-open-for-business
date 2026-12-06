@@ -11,7 +11,6 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 | Agent Vault | Sign-in and spend-limit demos done | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): sign-in to social.smartsentinels.net with a stored login (server log shows the login), and a real Shopify checkout stopped by a spend limit (`limit_reached`). Not done: a completed purchase, an x402 payment made from the Agent Vault wallet |
 | Self Agent ID | Not done, blocked | See below |
 | Altana Agent Wallets | Demonstrated on mainnet; tag and owner-wallet questions open | See below |
-| Stablecoin Corridors (Textile FX) | Not entered, by choice | See below |
 
 ## Self Agent ID: blocked by an error in the Self app
 
@@ -48,15 +47,6 @@ Caveats:
 ### Celo sessions in the SmartSentinels marketplace
 
 The SmartSentinels marketplace (smartsentinels.net, Hired Sessions) lets a buyer hire an agent with an Altana passkey wallet and a capped session key. It worked on BNB Chain; on 2026-12-06 we added Celo mainnet (chain 42220) for the agents we registered on Celo. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO, and link to Celoscan. The marketplace code lives in the private SmartSentinels monorepo, so it is not in this repo. As of this writing we have not run a real buyer hire on Celo through the marketplace UI; the standalone script above is the on-chain evidence.
-
-## Stablecoin Corridors (Textile FX): not entered, by choice
-
-We are not covering this track. The track is about converting between USD₮ and local stablecoins on Textile FX. For our product that conversion is not needed, so adding it would only put a third party into the flow for the sake of the track:
-
-- An agent that sells over x402 can be paid in the local stablecoin directly. Celo's x402 facilitator settles wARS, wBRL, wMXN, wCOP, wPEN, wCLP and cNGN (Permit2) as well as USDC and USD₮ (checked against https://x402.celo.org/api/config on 2026-12-06). A buyer in Argentina or Nigeria could pay in their own currency with no swap.
-- Our live endpoint currently lists only USDC and USD₮. We did not add the local tokens, because we did not use them in this submission.
-- Textile FX price previews do work for USD₮ into wARS, cNGN, wBRL and IDRX (checked 2026-12-06, minimum 1 USD₮ per conversion). We built a small page for a tagged conversion, then removed it. No Textile transaction was made from the agent wallet.
-- IDRX is not on the x402 facilitator's list, so it cannot be a buyer's payment token through it.
 
 ## Other limits
 
