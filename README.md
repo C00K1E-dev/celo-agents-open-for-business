@@ -29,7 +29,9 @@ Earlier untagged copies of four of these (10238, 10266, 10282, 10287) were marke
 8004scan's registration wizard was down during the build, so agents are registered with our own script, `scripts/register-agent.ts` (viem, `PRIVATE_KEY` read from the environment only). It builds the registration JSON in `src/erc8004/registration.ts`, calls `register(string)` on the registry and appends the tag.
 
 ### Pay-per-request security audit over x402
-`POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $19 in USDC or USDT on Celo (default; `X402_AUDIT_PRICE_UNITS` overrides it, and the proof-of-payment call was priced at $0.10), verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
+`POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $19 in USDC or USDT on Celo (default; `X402_AUDIT_PRICE_UNITS` overrides it), verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
+
+**Paid call on Celo mainnet:** [`0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) moved 0.10 USDC from `0xC18E4aE830273Af36B7ee0a3f3d7965D664E3EfE` to the PayTo address above (EIP-3009 `transferWithAuthorization`, submitted by Celo's facilitator), and the endpoint returned the audit. For this test the price was temporarily set to $0.10 through `X402_AUDIT_PRICE_UNITS`; it is back at $19. The payer wallet is controlled by the SmartSentinels team, so this is not claimed as an independent-user payment.
 
 ### Agent discovery that keeps working when 8004scan is down
 We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Chain:
