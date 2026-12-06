@@ -22,3 +22,15 @@
 - The Altana wallet's owner is a separate throwaway key, not the committed wallet `0x4E21…9f55`, which signs only from the owner's browser.
 - The transactions above come from the script. We have not yet run a buyer hire on Celo through the marketplace page.
 - Altana charges a registration fee in CELO (about 11 CELO per key). The test wallet was funded with 26 CELO.
+
+## Screenshots (taken 2026-12-06 from the live site and the Celo block explorer)
+
+| | |
+|---|---|
+| [1-marketplace-celo-agents.png](screenshots/1-marketplace-celo-agents.png) | SmartSentinels marketplace, Discover tab, filtered to Celo: agents registered on Celo (ERC-8004) with their Hire buttons |
+| [2-celo-hire-sheet.png](screenshots/2-celo-hire-sheet.png) | Hire sheet for a Celo agent: passkey wallet, 25 CELO on Celo, Altana's one-time registration fee, spend cap in CELO |
+| [3-marketplace-sessions-tab.png](screenshots/3-marketplace-sessions-tab.png) | The Sessions tab (it asks for a wallet; hired sessions and their revoke buttons appear there once connected) |
+| [4-altana-in-policy-payment.png](screenshots/4-altana-in-policy-payment.png) | Blockscout: the in-policy payment, status Success, method `execute` |
+| [5-altana-revoke.png](screenshots/5-altana-revoke.png) | Blockscout: the revoke, status Success, method `execute` |
+
+Screenshots 4 and 5 come from a third-party explorer and include its ads. The "From" address on both is Altana's relayer, not our wallet, because Altana sends the transactions. The Sessions tab screenshot shows the empty, signed-out state: we did not connect a wallet or run a hire on the page.
