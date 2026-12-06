@@ -46,7 +46,7 @@ We entered all four tracks. This is what is in place for each and what is not ye
 |---|---|---|
 | Agent Vault checkouts | x402 seller live on Celo, paid call from an outside wallet; spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
 | Self Agent ID | ERC-8004 identities | Self Agent ID registration and the verifier check in the audit endpoint |
-| Altana agentic wallets | Agent wallet and tagged transactions | Altana wallet with a session key and a revoke transaction |
+| Altana Agent Wallets | Not entered: the audit agent only receives payments, so it has no spending to limit (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Altana wallet, session key limits, revoke tx |
 | Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |
 
 What failed and what is not done: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).

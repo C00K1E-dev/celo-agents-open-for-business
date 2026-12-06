@@ -10,7 +10,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 | x402 seller | Done | Paid call, tx `0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0` |
 | Agent Vault checkouts | Partial | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): a real Shopify checkout stopped by a spend limit (`limit_reached`). No completed purchase, no Agent Vault sign-in, no x402 payment made through Agent Vault |
 | Self Agent ID | Not done, blocked | See below |
-| Altana Agent Wallets | Not started | See below |
+| Altana Agent Wallets | Not entered, by choice | See below |
 | Stablecoin Corridors (Textile FX) | Not entered, by choice | See below |
 
 ## Self Agent ID: blocked by an error in the Self app
@@ -27,9 +27,9 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 - The card was a real card with a $1 per-transaction cap. The script stops before the security code and never clicks pay, so nothing was charged and no order exists.
 - The shop was allbirds.com. Playbook card selectors for that checkout matched several inputs, so the script fills the Shopify card iframes directly (`scripts/agent-vault-demo.mjs`).
 
-## Altana: not started
+## Altana Agent Wallets: not entered, by choice
 
-Altana sends transactions through its own intent relay, from the wallet contract. We cannot append the ERC-8021 attribution tag to calldata we do not build, so these transactions would probably not count. We asked the Celo team whether they do. We did not spend funds on a setup that may not count.
+We are not covering this track. Our audit agent only receives payments, so it has no spending to limit: there is nothing for a session key, a spend cap or a revoke to do in our flow, and adding them would only put a third-party wallet into the product for the sake of the track. A second reason: Altana sends transactions through its own intent relay from the wallet contract, so we cannot append our ERC-8021 attribution tag to them, and the committed wallet signs only from the owner's browser, so an Altana owner key would be a separate wallet. We asked the Celo team whether relay transactions count and had no answer when this was written.
 
 ## Stablecoin Corridors (Textile FX): not entered, by choice
 
