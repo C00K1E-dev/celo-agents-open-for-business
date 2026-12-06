@@ -2,7 +2,7 @@
 
 ## Where to see it
 
-- **Product UI:** https://smartsentinels.net/hub/marketplace?tab=sessions . A buyer hires a SmartSentinels agent with an Altana passkey wallet and a capped session key, and can revoke it from the same page. Sessions work on Celo mainnet (chain 42220) for the agents we registered on Celo, as well as on BNB Chain. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO and link to Celoscan.
+- **Product UI:** https://smartsentinels.net/hub/marketplace?tab=sessions . A buyer hires a SmartSentinels agent with an Altana passkey wallet and a capped session key, and can revoke it from the same page. Sessions work on Celo mainnet (chain 42220) for the agents we registered on Celo. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO and link to Celoscan.
 - **Script that produced the on-chain proof:** `scripts/altana-celo.mjs` (`init`, then `run`). Raw output: `ALTANA_EVIDENCE.json`.
 
 ## What the track asks for, and what we did (Celo mainnet, 2026-12-06)

@@ -46,7 +46,7 @@ Caveats:
 
 ### Celo sessions in the SmartSentinels marketplace
 
-The SmartSentinels marketplace (smartsentinels.net, Hired Sessions) lets a buyer hire an agent with an Altana passkey wallet and a capped session key. It worked on BNB Chain; on 2026-12-06 we added Celo mainnet (chain 42220) for the agents we registered on Celo. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO, and link to Celoscan. The marketplace code lives in the private SmartSentinels monorepo, so it is not in this repo. As of this writing we have not run a real buyer hire on Celo through the marketplace UI; the standalone script above is the on-chain evidence.
+The SmartSentinels marketplace (smartsentinels.net, Hired Sessions) lets a buyer hire an agent with an Altana passkey wallet and a capped session key. On 2026-12-06 we added Celo mainnet (chain 42220) for the agents we registered on Celo. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO, and link to Celoscan. The marketplace code lives in the private SmartSentinels monorepo, so it is not in this repo. As of this writing we have not run a real buyer hire on Celo through the marketplace UI; the standalone script above is the on-chain evidence.
 
 ## Other limits
 

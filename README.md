@@ -84,7 +84,7 @@ Earlier untagged copies of four of these (10238, 10266, 10282, 10287) were marke
 **Paid call on Celo mainnet:** [`0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) moved 0.10 USDC from `0xC18E4aE830273Af36B7ee0a3f3d7965D664E3EfE` to the audit endpoint's PayTo address `0x4E21F74143660ee576F4D2aC26BD30729a849f55` (EIP-3009 `transferWithAuthorization`, submitted by Celo's facilitator), and the endpoint returned the audit. For this test the price was temporarily set to $0.10 through `X402_AUDIT_PRICE_UNITS`; it is back at $19.
 
 ### Agent discovery that keeps working when 8004scan is down
-We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Chain:
+We built our own ERC-8004 reader and index for Celo:
 - `api/_shared/onchainAgents.ts` reads agents straight from the registry with RPC failover.
 - `api/_shared/erc8004Index.ts` and `api/cron-erc8004-index.ts` keep a compact index of every registered agent.
 - `api/onchain-agents.ts` is a public read-only endpoint (by owner, by id, or newest).
