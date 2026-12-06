@@ -29,7 +29,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 
 ## Altana Agent Wallets: demonstrated on Celo mainnet, with caveats
 
-Built during the hackathon in `scripts/altana-celo.mjs`; raw results in `docs/ALTANA_EVIDENCE.json` (run 2026-12-06).
+Summary of [ALTANA_CELO.md](ALTANA_CELO.md). Built during the hackathon in `scripts/altana-celo.mjs`; raw results in `docs/ALTANA_EVIDENCE.json` (run 2026-12-06).
 
 - Altana wallet: `0xD10F14CCAD71fAE272743c83A93FB03C2116d345`, owned by a separate throwaway key (not the committed team wallet).
 - Session key: pays only `0x4E21F74143660ee576F4D2aC26BD30729a849f55`, cap 0.3 CELO per day, 1 hour expiry.
