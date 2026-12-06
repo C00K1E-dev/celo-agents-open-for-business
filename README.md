@@ -40,11 +40,11 @@ We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Cha
 - `api/onchain-agents.ts` is a public read-only endpoint (by owner, by id, or newest).
 
 ## Tracks
-We entered all four tracks. This is what is in place for each and what is not yet:
+We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corridors was not entered. This is what is in place for each and what is not yet:
 
 | Track | In place | Not yet |
 |---|---|---|
-| Agent Vault checkouts | x402 seller live on Celo, paid call from an outside wallet; spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
+| Agent Vault checkouts | x402 seller live on Celo, one paid call (from the owner's own wallet, not an independent user); spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
 | Self Agent ID | ERC-8004 identities | Self Agent ID registration and the verifier check in the audit endpoint |
 | Altana Agent Wallets | Demonstrated on Celo mainnet: capped session key, in-policy payment, out-of-policy refusal, revoke, post-revoke refusal. UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions). Details and tx hashes: [docs/ALTANA_CELO.md](docs/ALTANA_CELO.md) | `scripts/altana-celo.mjs` |
 | Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |
