@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SmartSentinels Corridors: USD₮ to local stablecoin on Textile FX</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#0b1020;background:#f6f8ff}
+h1{font-size:1.3rem}button{font:inherit;padding:.6rem 1rem;margin:.25rem .25rem .25rem 0;border:0;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer}
+button:disabled{background:#a5a8c9;cursor:not-allowed}select,input{font:inherit;padding:.4rem;border-radius:6px;border:1px solid #bbb}
+pre{background:#0b1020;color:#cfe;padding:.8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-all;max-height:22rem}
+.card{background:#fff;border-radius:12px;padding:1rem;margin:1rem 0;box-shadow:0 1px 4px #0001}.warn{color:#9a3412}
+</style></head><body>
+<h1>Corridors: convert USD₮ into a local stablecoin on Textile FX (Celo mainnet)</h1>
+<p>SmartSentinels agent wallet <code>0x4E21…9f55</code> converts part of its audit earnings. Your browser wallet signs each step. Every transaction carries our ERC-8021 attribution tag.</p>
+<div class="card">
+  <label>Convert <input id="amt" value="1" size="4"> USD₮ into
+  <select id="tok">
+    <option value="cNGN|0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f|6">cNGN (Nigerian naira)</option>
+    <option value="wARS|0x0DC4F92879B7670e5f4e4e6e3c801D229129D90D|18">wARS (Argentine peso)</option>
+    <option value="wBRL|0xd76f5faf6888e24d9f04bf92a0c8b921fe4390e0|18">wBRL (Brazilian real)</option>
+    <option value="IDRX|0x18Bc5bcC660cf2B9cE3cd51a404aFe1a0cBD3C22|2">IDRX (Indonesian rupiah)</option>
+  </select></label>
+</div>
+<div class="card">
+  <button id="b1">1. Connect wallet</button>
+  <button id="b2" disabled>2. Get quote (asks you to sign once)</button>
+  <button id="b3" disabled>3. Approve USD₮ (only if needed)</button>
+  <button id="b4" disabled>4. Quote again and swap</button>
+  <p class="warn">Quotes live about 60 seconds. If step 4 says the quote expired, just click it again.</p>
+</div>
+<pre id="log">Ready.</pre>
+<script>
+const CHAIN=42220, CHAIN_HEX='0xa4ec', WALLET='0x4e21f74143660ee576f4d2aC26bd30729a849f55'.toLowerCase();
+const USDT='0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e';
+const CODE='celo_7cc25e4858dc';
+const $=id=>document.getElementById(id); const logEl=$('log');
+const log=(m)=>{logEl.textContent+='\n'+m;logEl.scrollTop=logEl.scrollHeight};
+const ev={startedAt:new Date().toISOString(),chainId:CHAIN,steps:[]};
+let account=null,quote=null,rfq=null,proof=null;
+
+function suffix(){const hex=[...new TextEncoder().encode(CODE)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return hex+CODE.length.toString(16).padStart(2,'0')+'00'+'80218021802180218021802180218021';}
+const tag=d=>d+suffix();
+const hex32=()=>'0x'+[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const req=(method,params)=>window.ethereum.request({method,params});
+const tokenInfo=()=>{const [sym,addr,dec]=$('tok').value.split('|');return {sym,addr,dec:Number(dec)}};
+const sellAmount=()=>String(Math.round(parseFloat($('amt').value)*1e6));
+async function api(path,opts={}){const r=await fetch('/api/textile'+path,opts);const t=await r.text();let j;try{j=JSON.parse(t)}catch{j={raw:t}}return {status:r.status,json:j}}
+async function save(){try{await fetch('/api/evidence',{method:'POST',body:JSON.stringify(ev,null,2)})}catch{}}
+const pad=a=>a.toLowerCase().replace('0x','').padStart(64,'0');
+async function allowance(spender){const d='0xdd62ed3e'+pad(account)+pad(spender);const r=await req('eth_call',[{to:USDT,data:d},'latest']);return BigInt(r)}
+async function sendTx(label,to,data){const hash=await req('eth_sendTransaction',[{from:account,to,data:tag(data),value:'0x0'}]);
+  log(label+' sent: '+hash);ev.steps.push({step:label,txHash:hash,tagged:true,at:new Date().toISOString()});await save();return hash}
+async function waitReceipt(hash){for(let i=0;i<60;i++){const r=await req('eth_getTransactionReceipt',[hash]);if(r)return r;await new Promise(s=>setTimeout(s,2000))}throw new Error('receipt timeout')}
+
+async function signProof(){const nonce=hex32(),issuedAt=Date.now();
+  const typed={types:{EIP712Domain:[{name:'name',type:'string'},{name:'version',type:'string'},{name:'chainId',type:'uint256'}],
+    TakerControl:[{name:'taker',type:'address'},{name:'chainId',type:'uint256'},{name:'nonce',type:'bytes32'},{name:'issuedAt',type:'uint256'}]},
+    primaryType:'TakerControl',domain:{name:'Textile Taker Control',version:'1',chainId:CHAIN},message:{taker:account,chainId:CHAIN,nonce,issuedAt}};
+  const signature=await req('eth_signTypedData_v4',[account,JSON.stringify(typed)]);return {nonce,issuedAt,signature}}
+
+async function getQuote(){const t=tokenInfo();
+  const body={chainId:CHAIN,sellToken:USDT,buyToken:t.addr,sellAmount:sellAmount(),taker:account};
+  let r=await api('/v2/rfq/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===401){log('Textile asks for proof of control. Sign the message in your wallet (moves no funds)...');proof=await signProof();
+    r=await api('/v2/rfq/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,takerProof:proof})});}
+  if(r.status!==200||!r.json.data||r.json.data.status!=='quoted'){throw new Error('no firm quote: HTTP '+r.status+' '+JSON.stringify(r.json).slice(0,300))}
+  return r.json.data}
+
+$('b1').onclick=async()=>{try{
+  if(!window.ethereum)throw new Error('No browser wallet found. Open this page in the browser that has your wallet extension.');
+  const accs=await req('eth_requestAccounts');account=accs[0];
+  await req('wallet_switchEthereumChain',[{chainId:CHAIN_HEX}]).catch(()=>{});
+  const cid=await req('eth_chainId');if(cid!==CHAIN_HEX)throw new Error('Switch your wallet to Celo mainnet (42220).');
+  if(account.toLowerCase()!==WALLET)log('WARNING: connected account is '+account+', not the committed wallet 0x4E21F74143660ee576F4D2aC26BD30729a849f55. Switch accounts for the hackathon evidence.');
+  ev.wallet=account;log('Connected: '+account);$('b2').disabled=false}catch(e){log('Error: '+e.message)}};
+
+$('b2').onclick=async()=>{try{log('Requesting a firm quote...');const q=await getQuote();quote=q;rfq=q.rfqId;
+  const t=tokenInfo();log(`Quote: pay ${Number(q.quote.takerPays)/1e6} USD₮, receive ${Number(q.quote.buyAmount)/10**t.dec} ${t.sym}. Spender: ${q.quote.spender}`);
+  ev.corridor='USDT->'+t.sym;ev.firstQuote={rfqId:q.rfqId,takerPays:q.quote.takerPays,buyAmount:q.quote.buyAmount};await save();
+  const al=await allowance(q.quote.spender);log('Current allowance: '+Number(al)/1e6+' USD₮');
+  $('b3').disabled=al>=BigInt(sellAmount());$('b4').disabled=al<BigInt(sellAmount());
+  log(al>=BigInt(sellAmount())?'Allowance is enough. Go to step 4.':'Allowance too low. Click step 3.')}catch(e){log('Error: '+e.message)}};
+
+$('b3').onclick=async()=>{try{const spender=quote.quote.spender;const need=BigInt(sellAmount());
+  const cur=await allowance(spender);
+  const approve=(amt)=>'0x095ea7b3'+pad(spender)+amt.toString(16).padStart(64,'0');
+  if(cur>0n&&cur<need){log('Resetting a non-zero allowance to zero first (USD₮ requires it)...');const h0=await sendTx('approve-reset',USDT,approve(0n));await waitReceipt(h0)}
+  const h=await sendTx('approve-usdt',USDT,approve(need));await waitReceipt(h);log('Approved. Now click step 4.');$('b4').disabled=false}catch(e){log('Error: '+e.message)}};
+
+$('b4').onclick=async()=>{try{log('Fresh quote, then swap right away...');const q=await getQuote();quote=q;rfq=q.rfqId;const t=tokenInfo();
+  log(`Quote: pay ${Number(q.quote.takerPays)/1e6} USD₮, receive ${Number(q.quote.buyAmount)/10**t.dec} ${t.sym}`);
+  const swap=q.transactions.swap;const hash=await sendTx('textile-swap',swap.to,swap.data);
+  ev.swap={rfqId:q.rfqId,txHash:hash,takerPays:q.quote.takerPays,buyAmount:q.quote.buyAmount,buyToken:t.addr,symbol:t.sym};
+  const sub=await api('/v2/rfq/'+q.rfqId+'/submit',{method:'POST',headers:{'content-type':'application/json','x-rfq-claim':q.claimToken},body:JSON.stringify({txHash:hash})});
+  log('Reported to Textile: HTTP '+sub.status);
+  const rc=await waitReceipt(hash);ev.swap.receiptStatus=rc.status;ev.swap.block=parseInt(rc.blockNumber,16);log('Receipt status: '+rc.status+' (0x1 = success)');
+  const st=await api('/v2/rfq/'+q.rfqId,{headers:{'x-rfq-claim':q.claimToken}});ev.textileStatus=st.json.data&&st.json.data.status;log('Textile status: '+ev.textileStatus);
+  ev.finishedAt=new Date().toISOString();await save();log('Done. Evidence saved to corridors/evidence.json. Tell Claude.')}catch(e){log('Error: '+e.message)}};
+</script></body></html>
