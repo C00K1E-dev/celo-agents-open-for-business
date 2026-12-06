@@ -1,10 +1,10 @@
 /**
- * Buyer for the x402 audit endpoint: pays $19 USDC on Celo and prints the audit result and payment tx.
+ * Buyer for the x402 audit endpoint: pays $0.10 USDC on Celo and prints the audit result and payment tx.
  *
  *   npx tsx scripts/pay-audit.ts                    # dry run: shows the 402 price, pays nothing
  *   PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay
  *
- * The payer wallet needs about 19 USDC on Celo mainnet (no CELO needed: the facilitator submits the transfer).
+ * The payer wallet needs about 0.10 USDC on Celo mainnet (plus a little extra is fine) (no CELO needed: the facilitator submits the transfer).
  * The key is read from the environment only and is never printed or written to disk.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -32,7 +32,7 @@ async function main() {
     console.log('HTTP', res.status);
     const header = res.headers.get('payment-required');
     if (header) console.log(JSON.stringify(decodePaymentRequiredHeader(header), null, 2));
-    console.log('\nDry run only. Nothing was paid. Add --pay (and PAYER_PRIVATE_KEY) to buy the audit for ~$19.');
+    console.log('\nDry run only. Nothing was paid. Add --pay (and PAYER_PRIVATE_KEY) to buy the audit for $0.10.');
     return;
   }
   const key = process.env.PAYER_PRIVATE_KEY?.trim();

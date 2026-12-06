@@ -26,8 +26,8 @@ export const CELO_MAINNET = 'eip155:42220' as const;
 export const CELO_FACILITATOR_URL = 'https://api.x402.celo.org';
 /** The committed hackathon wallet (receives payments only). */
 export const DEFAULT_PAY_TO = '0x4E21F74143660ee576F4D2aC26BD30729a849f55';
-/** $19.00 in 6-decimal token units. */
-export const AUDIT_PRICE_UNITS = '19000000';
+/** $0.10 in 6-decimal token units (hackathon price; was $19.00). */
+export const AUDIT_PRICE_UNITS = '100000';
 export const MAX_SOURCE_CHARS = 50_000;
 const MIN_SOURCE_CHARS = 20;
 const MAX_TIMEOUT_SECONDS = 300;
