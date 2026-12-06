@@ -44,7 +44,7 @@ We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corrid
 
 | Track | In place | Not yet |
 |---|---|---|
-| Agent Vault | Sign-in to a website through Agent Vault with a stored login (the agent held only tokens), and a spend limit blocking a real checkout ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)); one x402 payment through Celo's facilitator ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)) | A completed purchase, an x402 payment made from the Agent Vault wallet, the X post |
+| Agent Vault | Sign-in to a website through Agent Vault with a stored login (the agent held only tokens), and a spend limit blocking a real checkout ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)); one x402 payment through Celo's facilitator, paid separately and not from the Agent Vault wallet ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)) | A completed purchase, an x402 payment made from the Agent Vault wallet, the X post |
 | Self Agent ID | Attempted and failed: passport verified, but linking the agent fails in the Self app with "Proof Failed" (two sessions, linked and wallet-free mode; details and session IDs in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). ERC-8004 identities are in place | Self Agent ID registration and the verifier check in the audit endpoint, blocked by the Self app error |
 | Altana Agent Wallets | Demonstrated on Celo mainnet: capped session key, in-policy payment, out-of-policy refusal, revoke, post-revoke refusal. UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions). Details and tx hashes: [docs/ALTANA_CELO.md](docs/ALTANA_CELO.md) | `scripts/altana-celo.mjs` |
 | Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |
@@ -52,6 +52,30 @@ We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corrid
 What failed and what is not done: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
 We have not claimed evidence for anything in the "Not yet" column.
+
+## Agent Vault: run it yourself
+
+What it is: an agent that does a task on a website without ever holding the secret. In the sign-in demo it logs in with a stored login (it only sees tokens). In the checkout demo it fills a real Shopify checkout and Agent Vault blocks the card fill when the order exceeds the spend limit set on the agent card. What it makes possible: letting an agent operate real accounts and spend real money inside a limit its owner sets, with nothing for the agent to leak.
+
+Setup (the SDK is not on npm, so it is not pinned in `package.json`; this is the exact install):
+
+```
+npm install https://app.agentvault.io/sdk/agentvault-playwright.tgz
+cp .env.example .env     # fill SELF_AGENT_PAY_API_KEY from your Agent Vault dashboard
+```
+
+Run:
+
+```
+node --env-file=.env scripts/agent-vault-signin.mjs https://social.smartsentinels.net/   # needs a login for that site stored in Agent Vault
+node --env-file=.env scripts/agent-vault-demo.mjs                                        # needs an agent card with a low per-transaction cap
+```
+
+Saved output of the real runs: [sign-in](docs/evidence/agent-vault-signin-run.log) and [checkout stopped by the limit](docs/evidence/agent-vault-checkout-run.log). In the checkout run the result is `code: limit_reached`, `deniedCount: 1`, nothing charged. The demo script's old closing message about the card fill being "accepted" only prints when the card fill did **not** throw; this run threw, so it was never printed (the message is now worded to say the limit was not hit).
+
+Spending rule in this repo: `scripts/pay-audit.ts` (the x402 buyer) refuses any single payment above `--max-usdc` (default 25), enforced by the x402 client before signing. The $1 card cap in the checkout demo is Agent Vault's own rule, set in its dashboard, not code in this repo.
+
+Not shown: the Agent Vault agent wallet paying an x402 service on Buy under an agent-card limit, and a named customer wired into this flow. The paid audit call above was made separately.
 
 ## Real use
 AIDA, our AI medical receptionist, is used by medical offices in Oradea and Salonta, Romania (alpha pilots, off-chain). The agent registered on Celo as AIDA is the same product.

@@ -1,8 +1,9 @@
 /**
- * Buyer for the x402 audit endpoint: pays $0.10 USDC on Celo and prints the audit result and payment tx.
+ * Buyer for the x402 audit endpoint: pays the price the endpoint asks (default $19, USDC or USD₮) on Celo and prints the audit result and payment tx.
+ * Spending rule: the buyer refuses any single payment above --max-usdc (default 25), enforced by the x402 client before anything is signed.
  *
  *   npx tsx scripts/pay-audit.ts                    # dry run: shows the 402 price, pays nothing
- *   PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay
+ *   PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay [--max-usdc 25]
  *
  * The payer wallet needs enough USDC on Celo mainnet for the price the dry run shows (no CELO needed: the facilitator submits the transfer).
  * The key is read from the environment only and is never printed or written to disk.
@@ -22,6 +23,8 @@ const opt = (n: string, d: string) => {
 };
 
 const url = opt('url', URL_DEFAULT);
+const maxUsdc = Number(opt('max-usdc', '25'));
+if (!Number.isFinite(maxUsdc) || maxUsdc <= 0) throw new Error('--max-usdc must be a positive number');
 const file = opt('file', 'examples/SimpleVault.sol');
 const body = JSON.stringify({ solidityCode: readFileSync(file, 'utf8'), contractName: 'SimpleVault', chainId: 42220 });
 const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body } as const;
@@ -42,7 +45,10 @@ async function main() {
   console.log('Paying from', account.address);
   const pay = wrapFetchWithPaymentFromConfig(fetch, {
     schemes: [{ network: 'eip155:42220', client: new ExactEvmScheme(account) }],
+    // Spending rule: the x402 client refuses any single payment above this cap before signing.
+    spendControls: { maxAmountPerPayment: `$${maxUsdc}` },
   });
+  console.log(`Spending rule: refusing any single payment above $${maxUsdc}`);
   const res = await pay(url, init);
   console.log('HTTP', res.status);
   const settled = res.headers.get('payment-response');

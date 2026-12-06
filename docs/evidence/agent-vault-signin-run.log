@@ -1,0 +1,37 @@
+RESULT {
+ "site": "social.smartsentinels.net",
+ "loginLabel": "smartsentinels",
+ "tokenKinds": [
+  "password",
+  "username"
+ ],
+ "steps": [
+  "username token filled",
+  "password token filled",
+  "clicked Sign in"
+ ],
+ "observe": {
+  "interstitial": false,
+  "passwordField": false,
+  "identifierField": false,
+  "contactField": false,
+  "codeSent": false,
+  "error": false,
+  "rateLimited": false,
+  "signInPrompt": false,
+  "accountControl": false,
+  "errorText": [],
+  "reason": "nothing recognized on the page"
+ },
+ "outcome": {
+  "confirmationDetected": false,
+  "deniedCount": 0,
+  "filledFieldKinds": [
+   "login_username",
+   "login_password"
+  ],
+  "credentialWrites": []
+ }
+}
+Server log (Cloud Run, sentinels-media-manager), checked right after the run above:
+2026-12-06T22:22:37Z  POST /api/auth/login  200

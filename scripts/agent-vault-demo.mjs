@@ -36,7 +36,7 @@ try {
   await fr("expiry").locator('input[name="expiry"]').pressSequentially(cat.exp); log("expiry filled");
   log("filling card number token (the vault checks the order total against the agent card limits here)");
   await fr("number").locator('input[name="number"]').pressSequentially(cat.cardNumber);
-  log("CARD NUMBER FILL WAS ACCEPTED - stopping before the CVV, no order placed"); result.cardNumberFilled = true;
+  log("Card number fill returned without error, so the limit was NOT hit on this run (no CVV, no order placed)"); result.cardNumberFilled = true;
 } catch (e) {
   result.error = { code: e.code, message: String(e.message || e).slice(0, 500) };
   log(`STOPPED: code=${e.code} ${String(e.message || e).slice(0, 400)}`);

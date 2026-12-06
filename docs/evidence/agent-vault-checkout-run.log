@@ -1,0 +1,262 @@
+[sdk] connected to proxy at wss://proxy.agentvault.io/v1 (session 25cb90c2-dd37-4f62-8122-33bcc77f1154) [tunnel egress]
+[sdk] tunnel egress → www.gstatic.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → accounts.google.com:443
+[sdk] tunnel egress → update.googleapis.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → www.googletagmanager.com:443
+[sdk] tunnel egress → shop.app:443
+[sdk] tunnel egress → conf.config-security.com:443
+[sdk] tunnel egress → api.config-security.com:443
+[sdk] tunnel egress → shopify-extension.getredo.com:443
+[sdk] tunnel egress → www.clarity.ms:443
+[sdk] tunnel egress → khmms.allbirds.com:443
+[sdk] tunnel egress → adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net:443
+[sdk] tunnel egress → shop.app:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → shop.app:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → scripts.clarity.ms:443
+[sdk] tunnel egress → adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net:443
+[sdk] tunnel egress → www.clarity.ms:443
+[sdk] tunnel egress → shopify-gtm-suite.getelevar.com:443
+[sdk] tunnel egress → shopify-gtm-suite.getelevar.com:443
+[sdk] tunnel egress → cdn.cookielaw.org:443
+[sdk] tunnel egress → g.clarity.ms:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → g.clarity.ms:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → ad.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → content-autofill.googleapis.com:443
+[sdk] tunnel egress → cdn.attn.tv:443
+[sdk] tunnel egress → weareallbirds.myshopify.com:443
+[sdk] tunnel egress → allbirds.attn.tv:443
+[sdk] tunnel egress → cdn.attn.tv:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → fonts.googleapis.com:443
+[sdk] tunnel egress → fonts.googleapis.com:443
+[sdk] tunnel egress → fonts.gstatic.com:443
+[sdk] tunnel egress → id-shop.govx.com:443
+[sdk] tunnel egress → utt.impactcdn.com:443
+[sdk] tunnel egress → allbirds.pxf.io:443
+[sdk] tunnel egress → adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net:443
+[sdk] tunnel egress → www.ojrq.net:443
+[sdk] tunnel egress → connect.facebook.net:443
+[sdk] tunnel egress → region1.analytics.google.com:443
+[sdk] tunnel egress → stats.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.facebook.com:443
+[sdk] tunnel egress → www.facebook.com:443
+[sdk] tunnel egress → c.clarity.ms:443
+[sdk] tunnel egress → cdn.attn.tv:443
+[sdk] tunnel egress → alb.reddit.com:443
+[sdk] tunnel egress → alb.reddit.com:443
+[sdk] tunnel egress → c.bing.com:443
+[sdk] tunnel egress → khmms.allbirds.com:443
+[sdk] tunnel egress → jointrybe.com:443
+[sdk] tunnel egress → adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net:443
+[demo] open product: a:has-text("Men's Tree Runner NZ")
+[sdk] tunnel egress → www.clarity.ms:443
+[sdk] tunnel egress → s.pinimg.com:443
+[sdk] tunnel egress → analytics.tiktok.com:443
+[sdk] tunnel egress → www.clarity.ms:443
+[sdk] tunnel egress → ct.pinterest.com:443
+[sdk] tunnel egress → ct.pinterest.com:443
+[sdk] tunnel egress → ct.pinterest.com:443
+[sdk] tunnel egress → analytics-ipv6.tiktokw.us:443
+[sdk] tunnel egress → h.clarity.ms:443
+[sdk] tunnel egress → www.googleadservices.com:443
+[sdk] tunnel egress → www.googleadservices.com:443
+[sdk] tunnel egress → ct.pinterest.com:443
+[sdk] tunnel egress → shopify-server.getredo.com:443
+[sdk] tunnel egress → www.google.com:443
+[demo] select size: button[aria-label="Select size 10"]
+[sdk] tunnel egress → g.clarity.ms:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → images.ctfassets.net:443
+[sdk] tunnel egress → images.ctfassets.net:443
+[sdk] tunnel egress → images.ctfassets.net:443
+[sdk] tunnel egress → images.ctfassets.net:443
+[demo] add to bag: button:has-text("Add to Cart")
+[sdk] tunnel egress → h.clarity.ms:443
+[sdk] tunnel egress → bat.bing.com:443
+[demo] cart:         - link "Free ground shipping on orders over $100" [ref=f11e8] [cursor=pointer]: |       - heading "Cart (1)" [level=2] [ref=f11e46] |           - paragraph [ref=f11e191]: Subtotal |         - button "Proceed To Checkout" [ref=f11e198] [cursor=pointer] |             - generic [ref=f11e335]: Free Shipping on Orders over $100
+[sdk] tunnel egress → shop.app:443
+[sdk] tunnel egress → extensions.shopifycdn.com:443
+[sdk] tunnel egress → checkout.shopify.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[demo] checkout: button:has-text("Checkout")
+[sdk] tunnel egress → error-analytics-sessions-production.shopifysvc.com:443
+[sdk] tunnel egress → extensions.shopifycdn.com:443
+[sdk] tunnel egress → checkout.shopify.com:443
+[sdk] tunnel egress → checkout.shopify.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → checkout.pci.shopifyinc.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → app.orderediting.com:443
+[sdk] tunnel egress → app.orderediting.com:443
+[sdk] tunnel egress → app.orderediting.com:443
+[sdk] tunnel egress → app.orderediting.com:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → www.clarity.ms:443
+[sdk] tunnel egress → www.datadoghq-browser-agent.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → www.googletagmanager.com:443
+[sdk] tunnel egress → www.paypal.com:443
+[sdk] tunnel egress → pay.google.com:443
+[sdk] tunnel egress → content-autofill.googleapis.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → cdn.shopify.com:443
+[sdk] tunnel egress → web-analytics.orderediting.com:443
+[sdk] tunnel egress → s.pinimg.com:443
+[sdk] tunnel egress → analytics.tiktok.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → google.com:443
+[sdk] tunnel egress → otlp-http-production-edge.shopifysvc.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → shopify-assets.shopifycdn.com:443
+[sdk] tunnel egress → cdn.cookielaw.org:443
+[sdk] tunnel egress → connect.facebook.net:443
+[sdk] tunnel egress → utt.impactcdn.com:443
+[sdk] tunnel egress → www.paypal.com:443
+[sdk] tunnel egress → hits.getelevar.com:443
+[sdk] tunnel egress → www.gstatic.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → error-analytics-sessions-production.shopifysvc.com:443
+[sdk] tunnel egress → pagead2.googlesyndication.com:443
+[sdk] tunnel egress → pagead2.googlesyndication.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → region1.analytics.google.com:443
+[sdk] tunnel egress → region1.analytics.google.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.googleadservices.com:443
+[sdk] tunnel egress → www.googleadservices.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → allbirds.pxf.io:443
+[sdk] tunnel egress → play.google.com:443
+[sdk] tunnel egress → play.google.com:443
+[sdk] tunnel egress → play.google.com:443
+[sdk] tunnel egress → play.google.com:443
+[sdk] tunnel egress → play.google.com:443
+[sdk] tunnel egress → pay.google.com:443
+[sdk] tunnel egress → pay.google.com:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → g.clarity.ms:443
+[demo] platform: shopify
+[sdk] tunnel egress → otlp-http-production-edge.shopifysvc.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → monorail-edge.shopifysvc.com:443
+[sdk] tunnel egress → update.googleapis.com:443
+[sdk] tunnel egress → otlp-http-production-edge.shopifysvc.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → weareallbirds.myshopify.com:443
+[sdk] tunnel egress → otlp-http-production-edge.shopifysvc.com:443
+[sdk] tunnel egress → api.config-security.com:443
+[sdk] tunnel egress → alb.reddit.com:443
+[sdk] tunnel egress → checkout.shopify.com:443
+[sdk] tunnel egress → weareallbirds.myshopify.com:443
+[sdk] tunnel egress → weareallbirds.myshopify.com:443
+[sdk] tunnel egress → www.allbirds.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → g.clarity.ms:443
+[sdk] tunnel egress → atlas.shopifysvc.com:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → www.google.ro:443
+[sdk] tunnel egress → analytics.tiktok.com:443
+[sdk] tunnel egress → region1.analytics.google.com:443
+[sdk] tunnel egress → googleads.g.doubleclick.net:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → ad.doubleclick.net:443
+[sdk] tunnel egress → shopify-cdn.getredo.com:443
+[sdk] tunnel egress → www.google.com:443
+[sdk] tunnel egress → hits.getelevar.com:443
+[sdk] tunnel egress → shopify-server.getredo.com:443
+[demo] playbook card step failed (waitFor: Error: strict mode violation: locator('input#expiry, input[name="expiry); filling Shopify card iframes directly
+[sdk] tunnel egress → shop.app:443
+[sdk] tunnel egress → g.clarity.ms:443
+[demo] card name filled
+[demo] expiry filled
+[demo] filling card number token (the vault checks the order total against the agent card limits here)
+[sdk] tunnel egress → content-autofill.googleapis.com:443
+[sdk] tunnel egress → otlp-http-production.shopifysvc.com:443
+[demo] STOPPED: code=limit_reached Card resolution blocked: this purchase exceeds a spending limit on the linked agent card. That limit is Agent Vault's own, set by the account owner on this agent card; it is not a bank or card-issuer limit, and this refusal itself charges and holds nothing at the user's bank. The account owner can raise the limit (or resume the card, if reaching it paused the card) in the Agent Vault dashboard.
+[demo] RESULT {
+ "site": "allbirds.com",
+ "steps": [
+  "open product",
+  "select size",
+  "add to bag",
+  "checkout"
+ ],
+ "platform": "shopify",
+ "error": {
+  "code": "limit_reached",
+  "message": "Card resolution blocked: this purchase exceeds a spending limit on the linked agent card. That limit is Agent Vault's own, set by the account owner on this agent card; it is not a bank or card-issuer limit, and this refusal itself charges and holds nothing at the user's bank. The account owner can raise the limit (or resume the card, if reaching it paused the card) in the Agent Vault dashboard."
+ },
+ "outcome": {
+  "confirmationDetected": false,
+  "deniedCount": 1,
+  "filledFieldKinds": [
+   "identity",
+   "address"
+  ],
+  "credentialWrites": []
+ }
+}
