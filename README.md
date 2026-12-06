@@ -44,7 +44,7 @@ We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corrid
 
 | Track | In place | Not yet |
 |---|---|---|
-| Agent Vault checkouts | x402 seller live on Celo, one paid call ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)); spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
+| Agent Vault | Sign-in to a website through Agent Vault with a stored login (agent held only tokens), plus a spend limit stopping a real checkout; x402 seller live on Celo, one paid call ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)); spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
 | Self Agent ID | ERC-8004 identities | Self Agent ID registration and the verifier check in the audit endpoint |
 | Altana Agent Wallets | Demonstrated on Celo mainnet: capped session key, in-policy payment, out-of-policy refusal, revoke, post-revoke refusal. UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions). Details and tx hashes: [docs/ALTANA_CELO.md](docs/ALTANA_CELO.md) | `scripts/altana-celo.mjs` |
 | Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |
