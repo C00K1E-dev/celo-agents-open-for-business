@@ -1,59 +1,60 @@
 # SmartSentinels on Celo: agents open for business
 
-Entry for **Celo: Agents Open for Business** (solo). Celo mainnet (42220) only.
-Attribution tag: `celo_7cc25e4858dc` (ERC-8021). Committed wallet and PayTo: `0x4E21F74143660ee576F4D2aC26BD30729a849f55`.
+Solo entry for **Celo: Agents Open for Business**. Celo mainnet (42220) only.
 
-SmartSentinels is a family of AI agents with on-chain identity. On Celo they are discoverable through ERC-8004, and the audit agent sells its work per request over x402.
+- Attribution tag: `celo_7cc25e4858dc` (ERC-8021)
+- Agent wallet and x402 PayTo: `0x4E21F74143660ee576F4D2aC26BD30729a849f55`
 
-> Status markers below: DONE = live and verifiable now. TODO = not finished at the time of writing. Update before submitting; do not leave a TODO that you claim as done.
+SmartSentinels is a family of AI agents with on-chain identity. On Celo each agent is registered on ERC-8004 so other agents and people can discover it, and the audit agent sells its work per request over x402.
 
-## Agents registered on Celo (ERC-8004, registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`)
+## What works today
 
-| Agent | Celo ID | Link |
+### Nine agents registered on ERC-8004 (Celo mainnet), every registration tagged
+Registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`. All nine are owned by the agent wallet above and each registration transaction carries the ERC-8021 tag.
+
+| Agent | Celo ID | Registration tx | Profile |
+|---|---|---|---|
+| Sentinels Security Scout | 10288 | [`0x609cdf60…`](https://celoscan.io/tx/0x609cdf608597b99ca6e7443f1aa1dd0c7413f143ac45034655437265abf5c57a) | [8004scan](https://8004scan.io/agents/celo/10288) |
+| Sentinels Health Guard | 10289 | [`0x05c4236e…`](https://celoscan.io/tx/0x05c4236ee0993ce8ac2d75bd61d71ccabf835a12c62e5db163b6c3b85158f0fd) | [8004scan](https://8004scan.io/agents/celo/10289) |
+| Sentinels LP Rebalancer | 10290 | [`0x5938ab02…`](https://celoscan.io/tx/0x5938ab024d9409d04ca19aefc44661b047632267023a2881fe700518b69219db) | [8004scan](https://8004scan.io/agents/celo/10290) |
+| Sentinels Grid Trader | 10291 | [`0xbf5e8a98…`](https://celoscan.io/tx/0xbf5e8a98cb8fb5034ebfe8c25f03f17a0ec884e7f4c12306bad385e27ac31632) | [8004scan](https://8004scan.io/agents/celo/10291) |
+| Sentinels Yield Router | 10292 | [`0xdebf7163…`](https://celoscan.io/tx/0xdebf7163593b823d0e08bb9143799621e7cf1daec2e92f6924b902bf6fe3a1c5) | [8004scan](https://8004scan.io/agents/celo/10292) |
+| Sentinels Audit | 10294 | [`0xe4d0d888…`](https://celoscan.io/tx/0xe4d0d88877abd7760a20199517cd01de6978d38923c0f7b4c8beefafeb72bebb) | [8004scan](https://8004scan.io/agents/celo/10294) |
+| AIDA | 10295 | [`0x1fb4c7f6…`](https://celoscan.io/tx/0x1fb4c7f666c454461720de8cc1b08deb01a8d5cab746e5326b78f99f1a620b5a) | [8004scan](https://8004scan.io/agents/celo/10295) |
+| Sentinels Trading Analyst | 10296 | [`0xf2efa665…`](https://celoscan.io/tx/0xf2efa6656670f6bb287277facee54a85dbd67d9e61821fb78c617e128ea72501) | [8004scan](https://8004scan.io/agents/celo/10296) |
+| Sentinels Prediction | 10297 | [`0x47862e31…`](https://celoscan.io/tx/0x47862e31bcb587b1a8d1c18ae4d04396e3a7fe3aa93fbf67f20952ec2e6ce936) | [8004scan](https://8004scan.io/agents/celo/10297) |
+
+Earlier untagged copies of four of these (10238, 10266, 10282, 10287) were marked retired and point to their tagged replacements. The manifest is `data/celo-agents.json`.
+
+8004scan's registration wizard was down during the build, so agents are registered with our own script, `scripts/register-agent.ts` (viem, `PRIVATE_KEY` read from the environment only). It builds the registration JSON in `src/erc8004/registration.ts`, calls `register(string)` on the registry and appends the tag.
+
+### Pay-per-request security audit over x402
+`POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $19 in USDC or USDT on Celo, verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
+
+### Agent discovery that keeps working when 8004scan is down
+We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Chain:
+- `api/_shared/onchainAgents.ts` reads agents straight from the registry with RPC failover.
+- `api/_shared/erc8004Index.ts` and `api/cron-erc8004-index.ts` keep a compact index of every registered agent.
+- `api/onchain-agents.ts` is a public read-only endpoint (by owner, by id, or newest).
+
+## Tracks
+We entered all four tracks. This is what is in place for each and what is not yet:
+
+| Track | In place | Not yet |
 |---|---|---|
-| AIDA | 10295 | https://8004scan.io/agents/celo/10295 |
-| Sentinels Audit | 10294 | https://8004scan.io/agents/celo/10294 |
-| Sentinels Trading Analyst | 10296 | https://8004scan.io/agents/celo/10296 |
-| Sentinels Prediction | 10297 | https://8004scan.io/agents/celo/10297 |
-| Sentinels Security Scout | 10288 | https://8004scan.io/agents/celo/10288 |
-| Sentinels Health Guard | 10289 | https://8004scan.io/agents/celo/10289 |
-| Sentinels LP Rebalancer | 10290 | https://8004scan.io/agents/celo/10290 |
-| Sentinels Grid Trader | 10291 | https://8004scan.io/agents/celo/10291 |
-| Sentinels Yield Router | 10292 | https://8004scan.io/agents/celo/10292 |
+| Agent Vault checkouts | x402 seller live on Celo, payment to PayTo | A paid call from an independent wallet, Agent Vault checkout demo |
+| Self Agent ID | ERC-8004 identities | Self Agent ID registration and the verifier check in the audit endpoint |
+| Altana agentic wallets | Agent wallet and tagged transactions | Altana wallet with a session key and a revoke transaction |
+| Stablecoin Corridors | n/a | Textile FX conversion and payout |
 
-All nine registrations carry the ERC-8021 attribution tag and are owned by the committed wallet. (Earlier untagged copies of four of them exist: 10238, 10266, 10282, 10287; they are superseded.) 8004scan's registration wizard was down during the build, so registration goes through our own script, `scripts/register-agent.ts` (viem, `PRIVATE_KEY` from the environment only), which builds the registration JSON (`src/erc8004/registration.ts`), calls `register(string)` on the same registry on Celo 42220 and appends the ERC-8021 tag. The manifest of the nine registrations (IDs, tx hashes, 8004scan links) is `data/celo-agents.json`.
+We have not claimed evidence for anything in the "Not yet" column.
 
-## Track: Agent Vault checkouts (x402 on Celo's facilitator)
-- DONE: paid endpoint `POST https://smartsentinels.net/api/audit-x402` (the live deployment of this seller wrapper, run by SmartSentinels; the code is `api/audit-x402.ts` here) answers 402 with a $19 USDC/USDT price on Celo; settles to the committed wallet. Code: `api/audit-x402.ts` (seller wrapper), `api/_shared/auditBackend.ts` (client for the audit service).
-- TODO: one real paid call from an independent wallet (tx hash here: ____).
-- TODO: Agent Vault sign-in/checkout demo, spend limit shown being hit (video/link: ____).
+## Real use
+AIDA, our AI medical receptionist, is used by medical offices in Oradea and Salonta, Romania (alpha pilots, off-chain). The agent registered on Celo as AIDA is the same product.
 
-## Track: Self Agent ID verified agent payments
-- TODO: agent registered with Self Agent ID on mainnet (needs the owner's passport scan).
-- TODO: audit endpoint checks `SelfAgentVerifier` before serving; demo of an unverified agent turned away.
-
-## Track: Altana Smart Agentic Wallets
-- TODO: agent acts from an Altana wallet with a session key (cap, allowlist, expiry) and a revoke tx that stops it (tx hashes: ____).
-
-## Track: Stablecoin Corridors (Textile FX)
-- TODO: tagged Textile FX conversion in a listed corridor plus a payout to a recipient outside the team (tx hashes: ____).
-
-## Resilient agent discovery (built during the hackathon)
-8004scan's API was partly down, so we built our own ERC-8004 reader for Celo, BNB Chain and Robinhood Chain:
-- `api/_shared/onchainAgents.ts`: reads agents straight from the registry with RPC failover.
-- `api/_shared/erc8004Index.ts`, `api/cron-erc8004-index.ts`: compact index of every registered agent.
-- `api/onchain-agents.ts`: public read-only endpoint (by owner, by id, or newest).
-Marketplace and "My agents" use it automatically when 8004scan is unavailable.
+## What is new and what is not
+- Not part of this repo and not built for the hackathon: the SmartSentinels audit engine, an already-running service. This repo only calls it over HTTP (`AUDIT_BACKEND_URL`, optional `AUDIT_BACKEND_KEY`) through `api/_shared/auditBackend.ts`. The nine agents themselves also pre-date the hackathon; the registrations on Celo are new.
+- Written on or after 2026-11-20 and contained here: the x402 seller wrapper, the ERC-8004 reader and index, the SQL migration, the ERC-8021 helper, the registration builder and script, and the small helpers under `api/_shared/`.
 
 ## Run
-`npm install`, then `npm test` and `npm run typecheck`. Register an agent: `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Copy `.env.example` for configuration (names only).
-
-## Independent users and funding
-Independent user wallets are outside the team and not funded by us. List here: ____.
-
-## What is new vs pre-existing
-- Pre-existing, NOT part of this repo and NOT built for the hackathon: the SmartSentinels audit engine. It is an already-running SmartSentinels service; this repo only calls it over HTTP (`AUDIT_BACKEND_URL`, optional `AUDIT_BACKEND_KEY`) through `api/_shared/auditBackend.ts`. The agents themselves (SmartSentinels) also pre-date the hackathon.
-- New in this repo (written on or after 2026-11-20): the x402 seller wrapper (`api/audit-x402.ts`: 402 price, payment verification, settle only after a successful audit), the ERC-8004 reader and index (`api/_shared/onchainAgents.ts`, `erc8004Index.ts`, `api/onchain-agents.ts`, `api/cron-erc8004-index.ts`, the SQL migration), the ERC-8021 attribution helper, the registration builder and `scripts/register-agent.ts`, and the small helpers under `api/_shared/` (URL sanitiser, OASF parsing, cron auth, rate limit, Supabase client).
-
-## Built during the hackathon
-All code in this repository was written on or after 2026-11-20. The only older component is the audit engine, which this repo does not contain.
+`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Copy `.env.example` for configuration (names only, no values).
