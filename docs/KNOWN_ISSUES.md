@@ -11,7 +11,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 | Agent Vault checkouts | Partial | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): a real Shopify checkout stopped by a spend limit (`limit_reached`). No completed purchase, no Agent Vault sign-in, no x402 payment made through Agent Vault |
 | Self Agent ID | Not done, blocked | See below |
 | Altana Agent Wallets | Not started | See below |
-| Stablecoin Corridors (Textile FX) | Not started | See below |
+| Stablecoin Corridors (Textile FX) | Not entered, by choice | See below |
 
 ## Self Agent ID: blocked by an error in the Self app
 
@@ -31,9 +31,14 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 
 Altana sends transactions through its own intent relay, from the wallet contract. We cannot append the ERC-8021 attribution tag to calldata we do not build, so these transactions would probably not count. We asked the Celo team whether they do. We did not spend funds on a setup that may not count.
 
-## Stablecoin Corridors: not started
+## Stablecoin Corridors (Textile FX): not entered, by choice
 
-Textile FX price previews work for USD₮ into wARS, cNGN, wBRL and IDRX (checked 2026-12-06). We did not build the tagged conversion or a payout to a recipient outside the team. The committed wallet holds no USD₮.
+We are not covering this track. The track is about converting between USD₮ and local stablecoins on Textile FX. For our product that conversion is not needed, so adding it would only put a third party into the flow for the sake of the track:
+
+- An agent that sells over x402 can be paid in the local stablecoin directly. Celo's x402 facilitator settles wARS, wBRL, wMXN, wCOP, wPEN, wCLP and cNGN (Permit2) as well as USDC and USD₮ (checked against https://x402.celo.org/api/config on 2026-12-06). A buyer in Argentina or Nigeria could pay in their own currency with no swap.
+- Our live endpoint currently lists only USDC and USD₮. We did not add the local tokens, because we did not use them in this submission.
+- Textile FX price previews do work for USD₮ into wARS, cNGN, wBRL and IDRX (checked 2026-12-06, minimum 1 USD₮ per conversion). We built a small page for a tagged conversion, then removed it. No Textile transaction was made from the agent wallet.
+- IDRX is not on the x402 facilitator's list, so it cannot be a buyer's payment token through it.
 
 ## Other limits
 
