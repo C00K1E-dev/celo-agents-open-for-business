@@ -1,0 +1,23 @@
+{
+  "name": "celo-agents-open-for-business",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test \"api/**/*.test.ts\" \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "register": "tsx scripts/register-agent.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.86.2",
+    "@x402/core": "^2.29.0",
+    "@x402/evm": "^2.29.0",
+    "viem": "^2.7.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vercel/node": "^29.0.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.8.3"
+  }
+}

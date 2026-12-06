@@ -1,0 +1,71 @@
+{
+  "chainId": 42220,
+  "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "attributionTag": "celo_7cc25e4858dc",
+  "owner": "0x4E21F74143660ee576F4D2aC26BD30729a849f55",
+  "agents": [
+    {
+      "name": "Sentinels Security Scout",
+      "celoId": 10288,
+      "txHash": "0x609cdf608597b99ca6e7443f1aa1dd0c7413f143ac45034655437265abf5c57a",
+      "8004scan": "https://8004scan.io/agents/celo/10288",
+      "explorer": "https://celoscan.io/tx/0x609cdf608597b99ca6e7443f1aa1dd0c7413f143ac45034655437265abf5c57a"
+    },
+    {
+      "name": "Sentinels Health Guard",
+      "celoId": 10289,
+      "txHash": "0x05c4236ee0993ce8ac2d75bd61d71ccabf835a12c62e5db163b6c3b85158f0fd",
+      "8004scan": "https://8004scan.io/agents/celo/10289",
+      "explorer": "https://celoscan.io/tx/0x05c4236ee0993ce8ac2d75bd61d71ccabf835a12c62e5db163b6c3b85158f0fd"
+    },
+    {
+      "name": "Sentinels LP Rebalancer",
+      "celoId": 10290,
+      "txHash": "0x5938ab024d9409d04ca19aefc44661b047632267023a2881fe700518b69219db",
+      "8004scan": "https://8004scan.io/agents/celo/10290",
+      "explorer": "https://celoscan.io/tx/0x5938ab024d9409d04ca19aefc44661b047632267023a2881fe700518b69219db"
+    },
+    {
+      "name": "Sentinels Grid Trader",
+      "celoId": 10291,
+      "txHash": "0xbf5e8a98cb8fb5034ebfe8c25f03f17a0ec884e7f4c12306bad385e27ac31632",
+      "8004scan": "https://8004scan.io/agents/celo/10291",
+      "explorer": "https://celoscan.io/tx/0xbf5e8a98cb8fb5034ebfe8c25f03f17a0ec884e7f4c12306bad385e27ac31632"
+    },
+    {
+      "name": "Sentinels Yield Router",
+      "celoId": 10292,
+      "txHash": "0xdebf7163593b823d0e08bb9143799621e7cf1daec2e92f6924b902bf6fe3a1c5",
+      "8004scan": "https://8004scan.io/agents/celo/10292",
+      "explorer": "https://celoscan.io/tx/0xdebf7163593b823d0e08bb9143799621e7cf1daec2e92f6924b902bf6fe3a1c5"
+    },
+    {
+      "name": "Sentinels Audit",
+      "celoId": 10294,
+      "txHash": "0xe4d0d88877abd7760a20199517cd01de6978d38923c0f7b4c8beefafeb72bebb",
+      "8004scan": "https://8004scan.io/agents/celo/10294",
+      "explorer": "https://celoscan.io/tx/0xe4d0d88877abd7760a20199517cd01de6978d38923c0f7b4c8beefafeb72bebb"
+    },
+    {
+      "name": "AIDA",
+      "celoId": 10295,
+      "txHash": "0x1fb4c7f666c454461720de8cc1b08deb01a8d5cab746e5326b78f99f1a620b5a",
+      "8004scan": "https://8004scan.io/agents/celo/10295",
+      "explorer": "https://celoscan.io/tx/0x1fb4c7f666c454461720de8cc1b08deb01a8d5cab746e5326b78f99f1a620b5a"
+    },
+    {
+      "name": "Sentinels Trading Analyst",
+      "celoId": 10296,
+      "txHash": "0xf2efa6656670f6bb287277facee54a85dbd67d9e61821fb78c617e128ea72501",
+      "8004scan": "https://8004scan.io/agents/celo/10296",
+      "explorer": "https://celoscan.io/tx/0xf2efa6656670f6bb287277facee54a85dbd67d9e61821fb78c617e128ea72501"
+    },
+    {
+      "name": "Sentinels Prediction",
+      "celoId": 10297,
+      "txHash": "0x47862e31bcb587b1a8d1c18ae4d04396e3a7fe3aa93fbf67f20952ec2e6ce936",
+      "8004scan": "https://8004scan.io/agents/celo/10297",
+      "explorer": "https://celoscan.io/tx/0x47862e31bcb587b1a8d1c18ae4d04396e3a7fe3aa93fbf67f20952ec2e6ce936"
+    }
+  ]
+}
