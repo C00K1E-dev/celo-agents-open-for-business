@@ -52,7 +52,7 @@ export function createHttpAuditBackend(env: NodeJS.ProcessEnv = process.env, fet
   };
 }
 
-/** Drop-in for the old in-monorepo engine entry point. */
+/** Entry point used by the x402 seller; calls the audit service over HTTP. */
 export function runSentinelsAiAudit(input: AuditInput): Promise<SentinelsAiAuditResult> {
   return createHttpAuditBackend().audit(input);
 }

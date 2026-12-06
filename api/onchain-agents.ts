@@ -34,24 +34,6 @@ function one(v: unknown): string {
   return Array.isArray(v) ? String(v[0] ?? '') : typeof v === 'string' ? v : '';
 }
 
-/** Agents this Hub already saw the wallet register (written by /api/labs-erc8004-attach). */
-async function hubKnownTokenIds(owner: string): Promise<Map<number, string[]>> {
-  const out = new Map<number, string[]>();
-  try {
-    const supa = getLabsSupabase();
-    if (!supa) return out;
-    const { data } = await supa.from('labs_erc8004_attachments').select('erc8004_id').ilike('wallet', owner).limit(60);
-    for (const row of data ?? []) {
-      const [chain, , token] = String((row as { erc8004_id?: string }).erc8004_id ?? '').split(':');
-      const chainId = Number(chain);
-      if (token && /^\d+$/.test(token) && chainSupported(chainId)) out.set(chainId, [...(out.get(chainId) ?? []), token]);
-    }
-  } catch {
-    /* database unavailable: the on-chain sources still run */
-  }
-  return out;
-}
-
 async function hydrateAll(refs: Array<{ chainId: number; tokenId: string }>): Promise<OnchainAgentRow[]> {
   const rows = await Promise.all(refs.map((r) => hydrateOnchainAgent(r.chainId, r.tokenId)));
   return rows.filter((r): r is OnchainAgentRow => r !== null);
@@ -73,12 +55,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (owner) {
     if (!/^0x[a-fA-F0-9]{40}$/.test(owner)) return json(res, 400, { ok: false, error: 'bad_owner' }, 'no-store');
-    const known = await hubKnownTokenIds(owner);
     const perChain = await Promise.all(
       Object.keys(ONCHAIN_CHAINS).map(async (key) => {
         const chainId = Number(key);
         const found = await ownedTokenIds(chainId, owner);
-        const merged = Array.from(new Set([...found, ...(known.get(chainId) ?? [])]));
+        const merged = Array.from(new Set(found));
         const held = await stillOwnedBy(chainId, owner, merged);
         return held.map((tokenId) => ({ chainId, tokenId }));
       }),

@@ -24,7 +24,7 @@ SmartSentinels is a family of AI agents with on-chain identity. On Celo they are
 All nine registrations carry the ERC-8021 attribution tag and are owned by the committed wallet. (Earlier untagged copies of four of them exist: 10238, 10266, 10282, 10287; they are superseded.) 8004scan's registration wizard was down during the build, so registration goes through our own script, `scripts/register-agent.ts` (viem, `PRIVATE_KEY` from the environment only), which builds the registration JSON (`src/erc8004/registration.ts`), calls `register(string)` on the same registry on Celo 42220 and appends the ERC-8021 tag. The manifest of the nine registrations (IDs, tx hashes, 8004scan links) is `data/celo-agents.json`.
 
 ## Track: Agent Vault checkouts (x402 on Celo's facilitator)
-- DONE: paid endpoint `POST https://smartsentinels.net/api/audit-x402` answers 402 with a $19 USDC/USDT price on Celo; settles to the committed wallet. Code: `api/audit-x402.ts` (seller wrapper), `api/_shared/auditBackend.ts` (client for the audit service).
+- DONE: paid endpoint `POST https://smartsentinels.net/api/audit-x402` (the live deployment of this seller wrapper, run by SmartSentinels; the code is `api/audit-x402.ts` here) answers 402 with a $19 USDC/USDT price on Celo; settles to the committed wallet. Code: `api/audit-x402.ts` (seller wrapper), `api/_shared/auditBackend.ts` (client for the audit service).
 - TODO: one real paid call from an independent wallet (tx hash here: ____).
 - TODO: Agent Vault sign-in/checkout demo, spend limit shown being hit (video/link: ____).
 
@@ -56,4 +56,4 @@ Independent user wallets are outside the team and not funded by us. List here: _
 - New in this repo (written on or after 2026-11-20): the x402 seller wrapper (`api/audit-x402.ts`: 402 price, payment verification, settle only after a successful audit), the ERC-8004 reader and index (`api/_shared/onchainAgents.ts`, `erc8004Index.ts`, `api/onchain-agents.ts`, `api/cron-erc8004-index.ts`, the SQL migration), the ERC-8021 attribution helper, the registration builder and `scripts/register-agent.ts`, and the small helpers under `api/_shared/` (URL sanitiser, OASF parsing, cron auth, rate limit, Supabase client).
 
 ## Built during the hackathon
-All code in this repository was written on or after 2026-11-20. No file was carried over from earlier work.
+All code in this repository was written on or after 2026-11-20. The only older component is the audit engine, which this repo does not contain.
