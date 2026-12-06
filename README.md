@@ -7,6 +7,60 @@ Solo entry for **Celo: Agents Open for Business**. Celo mainnet (42220) only.
 
 SmartSentinels is a family of AI agents with on-chain identity. On Celo each agent is registered on ERC-8004 so other agents and people can discover it, and the audit agent sells its work per request over x402.
 
+## At a glance
+
+| Item | Status | Proof |
+|---|---|---|
+| ERC-8004 identity | Done | Nine agents on Celo, every registration tagged (table below) |
+| x402 seller | Done | Paid call, tx [`0x971a3231…64e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) |
+| Altana track | Done on mainnet, with caveats | In-policy payment [`0x208ae957…c57a`](https://celoscan.io/tx/0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a), revoke [`0xcd084458…fb1cd`](https://celoscan.io/tx/0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd) |
+| Agent Vault track | Sign-in and spend-limit demos done; no X post in this repo | Run logs in `docs/evidence/` |
+| Self Agent ID track | Attempted, failed in the Self app | Session IDs in `docs/KNOWN_ISSUES.md` |
+| Stablecoin Corridors track | Not entered | Reason below |
+
+Everything that failed or was not done is stated in the sections below. Nothing here claims evidence we do not have.
+
+## Altana Agent Wallets (done on Celo mainnet)
+
+Script: `scripts/altana-celo.mjs`. Product UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions) (hire an agent with a passkey wallet and a capped session key, revoke from the same page; Celo agents use Celo allowlists and pay in CELO). Run on 2026-12-06 from Altana wallet `0xD10F14CCAD71fAE272743c83A93FB03C2116d345`:
+
+| Step | Result |
+|---|---|
+| Session key | Pays only `0x4E21…9f55`, 0.3 CELO per day, expires after 1 hour |
+| In-policy payment of 0.01 CELO | Confirmed: [`0x208ae957…c57a`](https://celoscan.io/tx/0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a) |
+| Payment to an address outside the allowlist | Refused: "This session key is not allowed to make this call" |
+| Revoke | Confirmed: [`0xcd084458…fb1cd`](https://celoscan.io/tx/0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd) |
+| Payment after the revoke | Refused: "Key hash … is unknown" |
+
+Raw output: `docs/ALTANA_EVIDENCE.json`. Screenshots (marketplace on Celo, hire sheet, both transactions): `docs/screenshots/`.
+
+Limits, stated up front:
+- The ERC-8021 tag does not show in these relayed transactions even though the client was set up with our code, so they may not count toward the score.
+- The Altana owner is a separate throwaway wallet, not `0x4E21…9f55`, which signs only from its owner's browser.
+- No buyer hire has been run on Celo through the marketplace page. The transactions above come from the script.
+- Altana charges a registration fee in CELO (about 11 CELO per key); the test wallet was funded with 26 CELO.
+
+## Agent Vault (sign-in and spend limit shown; no X post in this repo)
+
+An agent does a task on a website without ever holding the secret.
+
+- **Sign-in** (`scripts/agent-vault-signin.mjs`): the agent signs in to `social.smartsentinels.net` (our own site, not a third party's) with a login stored in Agent Vault. It only sees tokens, never the password. The site's server log shows `POST /api/auth/login` returning 200 for the run. Log: `docs/evidence/agent-vault-signin-run.log`.
+- **Spend limit** (`scripts/agent-vault-demo.mjs`): the track treats a card checkout as optional, but we ran one. The agent added a pair of shoes to the cart on allbirds.com and went through the Shopify checkout. At the card step it hit the spending cap on its Agent Vault card and was blocked (`limit_reached`, `deniedCount: 1`). No purchase was completed and nothing was charged. Log: `docs/evidence/agent-vault-checkout-run.log`.
+- **x402 payment through Celo's facilitator:** [`0x971a3231…64e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0), paid separately and not from the Agent Vault wallet (that wallet only pays services sold on Buy).
+- **Spending rule in this repo:** `scripts/pay-audit.ts` (the x402 buyer) refuses any single payment above `--max-usdc` (default 25). The $1 card cap in the checkout demo is Agent Vault's own rule, set in its dashboard.
+
+Not shown: the Agent Vault wallet paying an x402 service on Buy under a card limit, a named customer wired into this flow, and a completed purchase.
+
+Run it yourself: `npm install` also installs the SDK, listed as an optional dependency because it is served from a tarball (`https://app.agentvault.io/sdk/agentvault-playwright.tgz`) and not from npm. Then `cp .env.example .env`, fill `SELF_AGENT_PAY_API_KEY` from your Agent Vault dashboard, and run `node --env-file=.env scripts/agent-vault-signin.mjs https://social.smartsentinels.net/` (needs a login for that site stored in Agent Vault) or `node --env-file=.env scripts/agent-vault-demo.mjs` (needs an agent card with a low per-transaction cap).
+
+## Self Agent ID (attempted, failed)
+
+The passport was verified in the Self app without trouble. Linking an agent to that ID fails: after scanning the registration QR from `@selfxyz/agent-sdk` 0.3.1 (`self-agent register`), the app shows "Proof Failed: Unable to prove your identity to Self Agent ID due to a technical issue." We tried it twice on Celo mainnet, on Android: in `linked` mode (session `e951e33d57feca81f4eed15cc17531a6`, about 17:48 UTC on 2026-12-06) and in `wallet-free` mode (about 17:54 UTC; the app hung on "Proof Requested" first, then failed). Both sessions stayed at `handoff_opened`, so nothing was registered on-chain and the audit endpoint has no `SelfAgentVerifier` check. We did not add a check we could not test. We reported it to the Celo team in the hackathon Telegram group.
+
+## Stablecoin Corridors (not entered)
+
+We chose not to enter. The track is about converting between USD₮ and local stablecoins on Textile FX. For our product that conversion is not needed: an agent that sells over x402 can be paid in the local stablecoin directly, because Celo's x402 facilitator settles wARS, wBRL, wMXN, wCOP, wPEN, wCLP and cNGN as well as USDC and USD₮. Adding Textile would only put a third party into the flow for the sake of the track.
+
 ## What works today
 
 ### Nine agents registered on ERC-8004 (Celo mainnet), every registration tagged
@@ -39,51 +93,14 @@ We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Cha
 - `api/_shared/erc8004Index.ts` and `api/cron-erc8004-index.ts` keep a compact index of every registered agent.
 - `api/onchain-agents.ts` is a public read-only endpoint (by owner, by id, or newest).
 
-## Tracks
-We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corridors was not entered. This is what is in place for each and what is not yet:
-
-| Track | In place | Not yet |
-|---|---|---|
-| Agent Vault | Sign-in to a website through Agent Vault with a stored login (the agent held only tokens), and a spend limit blocking a real checkout ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)); one x402 payment through Celo's facilitator, paid separately and not from the Agent Vault wallet ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)) | A completed purchase, an x402 payment made from the Agent Vault wallet, the X post |
-| Self Agent ID | Attempted and failed: passport verified, but linking the agent fails in the Self app with "Proof Failed" (two sessions, linked and wallet-free mode; details and session IDs in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). ERC-8004 identities are in place | Self Agent ID registration and the verifier check in the audit endpoint, blocked by the Self app error |
-| Altana Agent Wallets | Demonstrated on Celo mainnet with `scripts/altana-celo.mjs`: capped session key, in-policy payment, out-of-policy refusal, revoke, post-revoke refusal. UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions). Details, tx hashes and screenshots: [docs/ALTANA_CELO.md](docs/ALTANA_CELO.md) | The ERC-8021 tag does not show in these relayed transactions; the owner is a separate throwaway wallet; no buyer hire has been run on Celo through the marketplace page |
-| Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |
-
-What failed and what is not done: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
-
-We have not claimed evidence for anything in the "Not yet" column.
-
-## Agent Vault: run it yourself
-
-What it is: an agent that does a task on a website without ever holding the secret. In the sign-in demo it logs in with a stored login (it only sees tokens). In the checkout demo it fills a real Shopify checkout and Agent Vault blocks the card fill when the order exceeds the spend limit set on the agent card. What it makes possible: letting an agent operate real accounts and spend real money inside a limit its owner sets, with nothing for the agent to leak.
-
-Setup: `npm install` also installs the Agent Vault SDK, which is listed as an optional dependency because it is served from a tarball URL and not from npm (`https://app.agentvault.io/sdk/agentvault-playwright.tgz`; it is not version-pinned by its publisher). If that download fails, install it by hand with the same URL. Then:
-
-```
-cp .env.example .env     # fill SELF_AGENT_PAY_API_KEY from your Agent Vault dashboard
-```
-
-Run:
-
-```
-node --env-file=.env scripts/agent-vault-signin.mjs https://social.smartsentinels.net/   # needs a login for that site stored in Agent Vault
-node --env-file=.env scripts/agent-vault-demo.mjs                                        # needs an agent card with a low per-transaction cap
-```
-
-The track treats a card checkout as optional, since a sign-in meets the website requirement. We still ran a real checkout: the agent added a pair of shoes to the cart on allbirds.com and went through the Shopify checkout, and when it reached the card step it hit the spending cap on its Agent Vault card and was blocked (`limit_reached`). No purchase was completed and nothing was charged.
-
-Saved output of the real runs: [sign-in](docs/evidence/agent-vault-signin-run.log) and [checkout stopped by the limit](docs/evidence/agent-vault-checkout-run.log). In the checkout run the result is `code: limit_reached`, `deniedCount: 1`, nothing charged. The demo script's old closing message about the card fill being "accepted" only prints when the card fill did **not** throw; this run threw, so it was never printed (the message is now worded to say the limit was not hit).
-
-Spending rule in this repo: `scripts/pay-audit.ts` (the x402 buyer) refuses any single payment above `--max-usdc` (default 25), enforced by the x402 client before signing. The $1 card cap in the checkout demo is Agent Vault's own rule, set in its dashboard, not code in this repo.
-
-Not shown: the Agent Vault agent wallet paying an x402 service on Buy under an agent-card limit, and a named customer wired into this flow. The paid audit call above was made separately.
-
 ## Real use
 AIDA, our AI medical receptionist, is used by medical offices in Oradea and Salonta, Romania (alpha pilots, off-chain). The agent registered on Celo as AIDA is the same product.
 
 ## What is new and what is not
 - Not part of this repo and not built for the hackathon: the SmartSentinels audit engine, an already-running service. This repo only calls it over HTTP (`AUDIT_BACKEND_URL`, optional `AUDIT_BACKEND_KEY`) through `api/_shared/auditBackend.ts`. The nine agents themselves also pre-date the hackathon; the registrations on Celo are new.
-- Written on or after 2026-11-20 and contained here: the x402 seller wrapper, the ERC-8004 reader and index, the SQL migration, the ERC-8021 helper, the registration builder and script, the Agent Vault scripts (`scripts/agent-vault-signin.mjs`, `scripts/agent-vault-demo.mjs`), the Altana script (`scripts/altana-celo.mjs`), and the small helpers under `api/_shared/`.
+- Written on or after 2026-11-20 and contained here: the x402 seller wrapper, the ERC-8004 reader and index, the SQL migration, the ERC-8021 helper, the registration builder and script, the Agent Vault scripts, the Altana script, and the small helpers under `api/_shared/`.
 
 ## Run
-`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Buy an audit over x402: `npx tsx scripts/pay-audit.ts` (dry run, shows the price) or `PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay` (pays the current price in USDC on Celo (check the dry run first), refuses anything above `--max-usdc`, default 25, and prints the payment tx). Altana: `node scripts/altana-celo.mjs init`, fund the printed wallet, then `ALTANA_REGISTER=1 node scripts/altana-celo.mjs run`. Agent Vault: see the section above. Copy `.env.example` for configuration (names only, no values).
+`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Buy an audit over x402: `npx tsx scripts/pay-audit.ts` (dry run, shows the price) or `PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay` (pays the current price in USDC on Celo, refuses anything above `--max-usdc`, default 25, and prints the payment tx). Altana: `node scripts/altana-celo.mjs init`, fund the printed wallet, then `ALTANA_REGISTER=1 node scripts/altana-celo.mjs run`. Copy `.env.example` for configuration (names only, no values).
+
+More detail, if you want it: `docs/ALTANA_CELO.md`, `docs/AGENT_VAULT_DEMO.md`, `docs/KNOWN_ISSUES.md`.
