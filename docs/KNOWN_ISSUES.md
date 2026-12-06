@@ -8,7 +8,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 |---|---|---|
 | Agent identity (ERC-8004) | Done | Nine agents registered on Celo mainnet with attribution tag `celo_7cc25e4858dc` (see README) |
 | x402 seller | Done | Paid call, tx `0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0` |
-| Agent Vault | Sign-in and spend-limit demos done | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): sign-in to social.smartsentinels.net with a stored login (server log shows the login), and a real Shopify checkout stopped by a spend limit (`limit_reached`). Not done: a completed purchase, an x402 payment made from the Agent Vault wallet, the X post |
+| Agent Vault | Sign-in and spend-limit demos done | [AGENT_VAULT_DEMO.md](AGENT_VAULT_DEMO.md): sign-in to social.smartsentinels.net with a stored login (server log shows the login), and a real Shopify checkout stopped by a spend limit (`limit_reached`). Not done: a completed purchase, an x402 payment made from the Agent Vault wallet |
 | Self Agent ID | Not done, blocked | See below |
 | Altana Agent Wallets | Demonstrated on mainnet; tag and owner-wallet questions open | See below |
 | Stablecoin Corridors (Textile FX) | Not entered, by choice | See below |

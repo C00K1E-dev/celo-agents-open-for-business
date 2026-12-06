@@ -14,7 +14,7 @@ SmartSentinels is a family of AI agents with on-chain identity. On Celo each age
 | ERC-8004 identity | Done | Nine agents on Celo, every registration tagged (table below) |
 | x402 seller | Done | Paid call, tx [`0x971a3231…64e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) |
 | Altana track | Done on mainnet, with caveats | In-policy payment [`0x208ae957…c57a`](https://celoscan.io/tx/0x208ae9570edb492b979791a7d260ce5920b41bb9b92df8143889289053a4c57a), revoke [`0xcd084458…fb1cd`](https://celoscan.io/tx/0xcd084458ceec4fb1879718702425e0eba9ac5f09307f0063877e60a5a44fb1cd) |
-| Agent Vault track | Sign-in and spend-limit demos done; no X post in this repo | Run logs in `docs/evidence/` |
+| Agent Vault track | Sign-in and spend-limit demos done | Run logs in `docs/evidence/` |
 | Self Agent ID track | Attempted, failed in the Self app | Session IDs in `docs/KNOWN_ISSUES.md` |
 | Stablecoin Corridors track | Not entered | Reason below |
 
@@ -40,7 +40,7 @@ Limits, stated up front:
 - No buyer hire has been run on Celo through the marketplace page. The transactions above come from the script.
 - Altana charges a registration fee in CELO (about 11 CELO per key); the test wallet was funded with 26 CELO.
 
-## Agent Vault (sign-in and spend limit shown; no X post in this repo)
+## Agent Vault (sign-in and spend limit shown)
 
 An agent does a task on a website without ever holding the secret.
 
