@@ -71,6 +71,8 @@ node --env-file=.env scripts/agent-vault-signin.mjs https://social.smartsentinel
 node --env-file=.env scripts/agent-vault-demo.mjs                                        # needs an agent card with a low per-transaction cap
 ```
 
+The track treats a card checkout as optional, since a sign-in meets the website requirement. We still ran a real checkout: the agent added a pair of shoes to the cart on allbirds.com and went through the Shopify checkout, and when it reached the card step it hit the spending cap on its Agent Vault card and was blocked (`limit_reached`). No purchase was completed and nothing was charged.
+
 Saved output of the real runs: [sign-in](docs/evidence/agent-vault-signin-run.log) and [checkout stopped by the limit](docs/evidence/agent-vault-checkout-run.log). In the checkout run the result is `code: limit_reached`, `deniedCount: 1`, nothing charged. The demo script's old closing message about the card fill being "accepted" only prints when the card fill did **not** throw; this run threw, so it was never printed (the message is now worded to say the limit was not hit).
 
 Spending rule in this repo: `scripts/pay-audit.ts` (the x402 buyer) refuses any single payment above `--max-usdc` (default 25), enforced by the x402 client before signing. The $1 card cap in the checkout demo is Agent Vault's own rule, set in its dashboard, not code in this repo.
