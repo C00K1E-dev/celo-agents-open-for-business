@@ -45,6 +45,10 @@ Caveats:
 - Altana charges a KeyStore registration fee: about 11.2 CELO to register the admin key and about 11.2 CELO to register the session key. The wallet was funded with 26 CELO.
 - The audit agent itself only receives payments. This demo is a standalone agent wallet, not part of the audit flow.
 
+### Celo sessions in the SmartSentinels marketplace
+
+The SmartSentinels marketplace (smartsentinels.net, Hired Sessions) lets a buyer hire an agent with an Altana passkey wallet and a capped session key. It worked on BNB Chain; on 2026-12-06 we added Celo mainnet (chain 42220) for the agents we registered on Celo. Celo sessions use Celo allowlists (Uniswap V3 SwapRouter02, Uniswap Universal Router, Ubeswap V2 Router, Aave V3 Pool), pay in CELO, and link to Celoscan. The marketplace code lives in the private SmartSentinels monorepo, so it is not in this repo. As of this writing we have not run a real buyer hire on Celo through the marketplace UI; the standalone script above is the on-chain evidence.
+
 ## Stablecoin Corridors (Textile FX): not entered, by choice
 
 We are not covering this track. The track is about converting between USD₮ and local stablecoins on Textile FX. For our product that conversion is not needed, so adding it would only put a third party into the flow for the sake of the track:
