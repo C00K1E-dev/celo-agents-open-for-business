@@ -49,6 +49,8 @@ We entered all four tracks. This is what is in place for each and what is not ye
 | Altana agentic wallets | Agent wallet and tagged transactions | Altana wallet with a session key and a revoke transaction |
 | Stablecoin Corridors | n/a | Textile FX conversion and payout |
 
+What failed and what is not done: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+
 We have not claimed evidence for anything in the "Not yet" column.
 
 ## Real use
