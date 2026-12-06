@@ -27,9 +27,16 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 - The card was a real card with a $1 per-transaction cap. The script stops before the security code and never clicks pay, so nothing was charged and no order exists.
 - The shop was allbirds.com. Playbook card selectors for that checkout matched several inputs, so the script fills the Shopify card iframes directly (`scripts/agent-vault-demo.mjs`).
 
-## Altana Agent Wallets: not entered, by choice
+## Altana Agent Wallets: not entered, with an open question
 
-We are not covering this track. Our audit agent only receives payments, so it has no spending to limit: there is nothing for a session key, a spend cap or a revoke to do in our flow, and adding them would only put a third-party wallet into the product for the sake of the track. A second reason: Altana sends transactions through its own intent relay from the wallet contract, so we cannot append our ERC-8021 attribution tag to them, and the committed wallet signs only from the owner's browser, so an Altana owner key would be a separate wallet. We asked the Celo team whether relay transactions count and had no answer when this was written.
+Status when this was written: not entered. Our audit agent only receives payments, so it has no spending to limit, and a session key, a spend cap or a revoke would be added only for the track.
+
+The open problem, which also decides whether we would try it:
+
+- Altana sends transactions through its own intent relay, from the wallet contract. We cannot append our ERC-8021 attribution tag (`celo_7cc25e4858dc`) to calldata we do not build, so these transactions would probably not count toward the score.
+- The committed wallet (`0x4E21F74143660ee576F4D2aC26BD30729a849f55`) signs only from the owner's browser, while Altana's SDK and MCP server hold the owner key on the machine that runs them. An Altana owner would therefore be a separate wallet, and we do not know whether the rules accept that.
+- We asked the Celo team in the hackathon Telegram group whether relay transactions count and whether the owner wallet may be a separate one. No answer when this was written.
+- If they confirm both, the plan is a fresh owner wallet funded with a few dollars, a session key with a small spend cap, a one-contract allowlist and a short expiry, one spend inside the limits, one call outside them (expected to revert), and a revoke transaction. We have not built any of it.
 
 ## Stablecoin Corridors (Textile FX): not entered, by choice
 
