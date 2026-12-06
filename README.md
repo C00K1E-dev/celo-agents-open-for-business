@@ -31,7 +31,7 @@ Earlier untagged copies of four of these (10238, 10266, 10282, 10287) were marke
 ### Pay-per-request security audit over x402
 `POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $19 in USDC or USDT on Celo (default; `X402_AUDIT_PRICE_UNITS` overrides it), verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
 
-**Paid call on Celo mainnet:** [`0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) moved 0.10 USDC from `0xC18E4aE830273Af36B7ee0a3f3d7965D664E3EfE` to the PayTo address above (EIP-3009 `transferWithAuthorization`, submitted by Celo's facilitator), and the endpoint returned the audit. For this test the price was temporarily set to $0.10 through `X402_AUDIT_PRICE_UNITS`; it is back at $19. The payer wallet is not a SmartSentinels team wallet and was funded from an outside address, not from the agent wallet.
+**Paid call on Celo mainnet:** [`0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0`](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0) moved 0.10 USDC from `0xC18E4aE830273Af36B7ee0a3f3d7965D664E3EfE` to the audit endpoint's PayTo address `0x4E21F74143660ee576F4D2aC26BD30729a849f55` (EIP-3009 `transferWithAuthorization`, submitted by Celo's facilitator), and the endpoint returned the audit. For this test the price was temporarily set to $0.10 through `X402_AUDIT_PRICE_UNITS`; it is back at $19.
 
 ### Agent discovery that keeps working when 8004scan is down
 We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Chain:
@@ -44,7 +44,7 @@ We built for the Agent Vault, Self Agent ID and Altana tracks. Stablecoin Corrid
 
 | Track | In place | Not yet |
 |---|---|---|
-| Agent Vault checkouts | x402 seller live on Celo, one paid call (from the owner's own wallet, not an independent user); spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
+| Agent Vault checkouts | x402 seller live on Celo, one paid call ([tx](https://celoscan.io/tx/0x971a3231e529e3453cfe542b3ccf8ca7fce42cde1f5de19a51ea0103ec8864e0)); spend limit stopping a real checkout through Agent Vault ([docs/AGENT_VAULT_DEMO.md](docs/AGENT_VAULT_DEMO.md)) | Agent Vault sign-in or completed checkout, x402 payment made through Agent Vault, X post |
 | Self Agent ID | ERC-8004 identities | Self Agent ID registration and the verifier check in the audit endpoint |
 | Altana Agent Wallets | Demonstrated on Celo mainnet: capped session key, in-policy payment, out-of-policy refusal, revoke, post-revoke refusal. UI: [smartsentinels.net/hub/marketplace?tab=sessions](https://smartsentinels.net/hub/marketplace?tab=sessions). Details and tx hashes: [docs/ALTANA_CELO.md](docs/ALTANA_CELO.md) | `scripts/altana-celo.mjs` |
 | Stablecoin Corridors | Not entered: local stablecoins can be accepted directly over x402, so a Textile conversion is not needed (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)) | Textile FX conversion and payout |

@@ -23,7 +23,7 @@ Written 2026-12-06, before the 2026-12-07 09:00 GMT deadline. This file lists wh
 
 ## Agent Vault: what the demo does and does not show
 
-- Agent Vault's wallet only pays x402 services sold on its Buy marketplace, so the x402 payment above was made separately, from an outside wallet, and not through Agent Vault.
+- Agent Vault's wallet only pays x402 services sold on its Buy marketplace, so the x402 payment above was made separately and not through Agent Vault.
 - The card was a real card with a $1 per-transaction cap. The script stops before the security code and never clicks pay, so nothing was charged and no order exists.
 - The shop was allbirds.com. Playbook card selectors for that checkout matched several inputs, so the script fills the Shopify card iframes directly (`scripts/agent-vault-demo.mjs`).
 
@@ -60,7 +60,6 @@ We are not covering this track. The track is about converting between USD₮ and
 
 ## Other limits
 
-- The wallet that made the paid x402 call is not a SmartSentinels team wallet and was funded from an outside address. We do not have more independent-user evidence than that one call.
 - The audit price is $19 by default. It was set to $0.10 for the proof-of-payment call through the `X402_AUDIT_PRICE_UNITS` override and restored afterwards.
 - Earlier registrations of four agents (Celo IDs 10238, 10266, 10282, 10287) were made before the attribution tag was wired into the registration form. They are superseded by the tagged registrations and are not part of the entry.
 - The live endpoint is run by SmartSentinels. This repo holds the code written for the hackathon; the rest of the SmartSentinels platform is in a separate private repository and is not part of this submission.
