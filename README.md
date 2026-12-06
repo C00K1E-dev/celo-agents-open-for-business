@@ -29,7 +29,7 @@ Earlier untagged copies of four of these (10238, 10266, 10282, 10287) were marke
 8004scan's registration wizard was down during the build, so agents are registered with our own script, `scripts/register-agent.ts` (viem, `PRIVATE_KEY` read from the environment only). It builds the registration JSON in `src/erc8004/registration.ts`, calls `register(string)` on the registry and appends the tag.
 
 ### Pay-per-request security audit over x402
-`POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $0.10 in USDC or USDT on Celo, verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
+`POST https://smartsentinels.net/api/audit-x402` answers `402` with a price of $19 in USDC or USDT on Celo (default; `X402_AUDIT_PRICE_UNITS` overrides it, and the proof-of-payment call was priced at $0.10), verifies the payment, runs the audit and settles only if the audit succeeded. A bad request is never charged. Payments go to the agent wallet; the server holds no signing key. The seller wrapper is `api/audit-x402.ts` in this repo and the live endpoint is its deployment, run by SmartSentinels.
 
 ### Agent discovery that keeps working when 8004scan is down
 We built our own ERC-8004 reader and index for Celo, BNB Chain and Robinhood Chain:
@@ -57,4 +57,4 @@ AIDA, our AI medical receptionist, is used by medical offices in Oradea and Salo
 - Written on or after 2026-11-20 and contained here: the x402 seller wrapper, the ERC-8004 reader and index, the SQL migration, the ERC-8021 helper, the registration builder and script, and the small helpers under `api/_shared/`.
 
 ## Run
-`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Buy an audit over x402: `npx tsx scripts/pay-audit.ts` (dry run, shows the price) or `PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay` (pays $0.10 USDC on Celo, prints the payment tx). Copy `.env.example` for configuration (names only, no values).
+`npm install`, then `npm test` and `npm run typecheck`. Register an agent with `PRIVATE_KEY=0x... npx tsx scripts/register-agent.ts --file agent.json`. Buy an audit over x402: `npx tsx scripts/pay-audit.ts` (dry run, shows the price) or `PAYER_PRIVATE_KEY=0x... npx tsx scripts/pay-audit.ts --pay` (pays the current price in USDC on Celo (check the dry run first), prints the payment tx). Copy `.env.example` for configuration (names only, no values).

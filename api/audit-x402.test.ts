@@ -58,7 +58,7 @@ describe('POST /api/audit-x402', () => {
     const r = await run(handler, { method: 'POST', body: { solidityCode: SOURCE } });
     assert.equal(r.status, 402);
     const pr = decodePaymentRequiredHeader(r.headers['payment-required']!) as { accepts: { amount: string }[] };
-    assert.equal(pr.accepts[0]!.amount, '100000');
+    assert.equal(pr.accepts[0]!.amount, '19000000');
     assert.equal(calls.audit + calls.settle, 0);
   });
 

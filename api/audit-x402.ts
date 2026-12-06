@@ -26,8 +26,14 @@ export const CELO_MAINNET = 'eip155:42220' as const;
 export const CELO_FACILITATOR_URL = 'https://api.x402.celo.org';
 /** The committed hackathon wallet (receives payments only). */
 export const DEFAULT_PAY_TO = '0x4E21F74143660ee576F4D2aC26BD30729a849f55';
-/** $0.10 in 6-decimal token units (hackathon price; was $19.00). */
-export const AUDIT_PRICE_UNITS = '100000';
+/** $19.00 in 6-decimal token units: the default price. */
+export const AUDIT_PRICE_UNITS = '19000000';
+
+/** Price in token units. X402_AUDIT_PRICE_UNITS overrides the default (e.g. 100000 = $0.10 for a test call). */
+export function auditPriceUnits(): string {
+  const v = (process.env.X402_AUDIT_PRICE_UNITS || '').trim();
+  return /^\d+$/.test(v) && BigInt(v) > 0n ? v : AUDIT_PRICE_UNITS;
+}
 export const MAX_SOURCE_CHARS = 50_000;
 const MIN_SOURCE_CHARS = 20;
 const MAX_TIMEOUT_SECONDS = 300;
@@ -83,7 +89,7 @@ async function realResource(): Promise<Resource> {
           network: CELO_MAINNET,
           payTo: to,
           maxTimeoutSeconds: MAX_TIMEOUT_SECONDS,
-          price: { amount: AUDIT_PRICE_UNITS, asset: t.asset, extra: { name: t.name, version: t.version } },
+          price: { amount: auditPriceUnits(), asset: t.asset, extra: { name: t.name, version: t.version } },
         })),
         {},
       ),
